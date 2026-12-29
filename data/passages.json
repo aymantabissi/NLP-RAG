@@ -1,0 +1,778 @@
+[
+  {
+    "id": 0,
+    "source": "Partie_1_Introduction_NLP",
+    "page": 1,
+    "morceau": 1,
+    "titre": "Introduction au NLP",
+    "texte": "Introduction au NLP INTRODUCTION AU NLP Traitement automatique du langage naturel 1 Des textes aux données 2 Des données aux modèles 3 Des modèles aux applications"
+  },
+  {
+    "id": 1,
+    "source": "Partie_1_Introduction_NLP",
+    "page": 2,
+    "morceau": 1,
+    "titre": "Objectifs pédagogiques",
+    "texte": "Objectifs pédagogiques Définir Expliquer le NLP et reconnaître ses principales tâches. Préparer Illustrer tokenisation, normalisation et lemmatisation. Représenter Comparer Bag-of-Words, TFIDF et embeddings. Évaluer Calculer précision, rappel et score F1."
+  },
+  {
+    "id": 2,
+    "source": "Partie_1_Introduction_NLP",
+    "page": 3,
+    "morceau": 1,
+    "titre": "À quoi sert le NLP ?",
+    "texte": "À quoi sert le NLP ? Classification Spam, sentiment, sujet, urgence. Extraction Personnes, lieux, dates, maladies. Recherche Retrouver les passages pertinents. Génération Traduction, résumé, assistance conversationnelle."
+  },
+  {
+    "id": 3,
+    "source": "Partie_1_Introduction_NLP",
+    "page": 4,
+    "morceau": 1,
+    "titre": "Qu’est-ce que le NLP ?",
+    "texte": "Qu’est-ce que le NLP ? Le NLP est un domaine de l’IA qui permet aux ordinateurs d’analyser, de représenter et de générer du langage humain. ▶ Comprendre une question ▶ Classer un avis client ▶ Extraire un nom de maladie ▶ Résumer un document"
+  },
+  {
+    "id": 4,
+    "source": "Partie_1_Introduction_NLP",
+    "page": 5,
+    "morceau": 1,
+    "titre": "Les grands défis du langage",
+    "texte": "Les grands défis du langage Ambiguïté « banque » : établissement ou rive ? Variation Fautes, abréviations, accents, dialectes. Contexte « Il » dépend d’une phrase précédente. Multilinguisme « pain » n’a pas le même sens en français et en anglais."
+  },
+  {
+    "id": 5,
+    "source": "Partie_1_Introduction_NLP",
+    "page": 6,
+    "morceau": 1,
+    "titre": "Pourquoi la langue est-elle difficile ?",
+    "texte": "Pourquoi la langue est-elle difficile ? Phrase A « J’ai vu la femme avec des jumelles. » Les jumelles sont-elles dans les mains de la personne qui parle ? Phrase B « La femme que j’ai vue avait des jumelles. » Un changement de structure lève une partie de l’ambiguïté. Même mots proches, interprétations possibles différentes : le contexte compte."
+  },
+  {
+    "id": 6,
+    "source": "Partie_1_Introduction_NLP",
+    "page": 7,
+    "morceau": 1,
+    "titre": "Le pipeline NLP en cinq étapes",
+    "texte": "Le pipeline NLP en cinq étapes Exemple : transformer un avis client en prédiction et mesurer sa qualité. 01 Texte brut Avis du client « Livraison rapide ! » 02 Préparation Tokenisation et nettoyage [livraison, rapide] 03 Représentation BoW , TFIDF ou embeddings x = [0,2; 0,8; . . .] 04 Modèle Classificateur à partir de x Prédit : positif 05 Évaluation Comparaison à la vérité terrain Précision, rappel, F1 Les cinq étapes : entrée → unités linguistiques → vecteur → classe → score de qualité."
+  },
+  {
+    "id": 7,
+    "source": "Partie_1_Introduction_NLP",
+    "page": 8,
+    "morceau": 1,
+    "titre": "01 — Du texte brut aux unités linguistiques",
+    "texte": "01 — Du texte brut aux unités linguistiques 01 — Du texte brut aux unités linguistiques Segmentation · tokenisation · normalisation · lemmatisation"
+  },
+  {
+    "id": 8,
+    "source": "Partie_1_Introduction_NLP",
+    "page": 9,
+    "morceau": 1,
+    "titre": "Nettoyer sans détruire le sens",
+    "texte": "Nettoyer sans détruire le sens TEXTE ORIGINAL « C’est GÉNIAL !!! ⌣ Je recommande. » UNE NORMALISATION POSSIBLE « c’est génial ! je recommande . » Une règle de nettoyage dépend de la tâche : les majuscules, ! et emojis peuvent transmettre le sentiment."
+  },
+  {
+    "id": 9,
+    "source": "Partie_1_Introduction_NLP",
+    "page": 10,
+    "morceau": 1,
+    "titre": "Segmenter un texte",
+    "texte": "Segmenter un texte Document → Phrases → Mots → Sous-mots Un même document peut être découpé à plusieurs granularités."
+  },
+  {
+    "id": 10,
+    "source": "Partie_1_Introduction_NLP",
+    "page": 11,
+    "morceau": 1,
+    "titre": "Tokenisation : découper en tokens",
+    "texte": "Tokenisation : découper en tokens « Le NLP analyse les textes. » ↓ DÉCOUPAGE EN TOKENS Le | NLP | analyse | les | textes | . Token ̸= toujours mot entier : un modèle peut utiliser des sous-mots."
+  },
+  {
+    "id": 11,
+    "source": "Partie_1_Introduction_NLP",
+    "page": 12,
+    "morceau": 1,
+    "titre": "Stopwords : faut-il supprimer « ne » et « pas » ?",
+    "texte": "Stopwords : faut-il supprimer « ne » et « pas » ? Phrase originale « Ce film n’est pas intéressant. » Sentiment : plutôt négatif. Après retrait naïf « film intéressant » Le sens est inversé. Pour le sentiment, la négation est essentielle : la suppression des stop- words peut être nuisible."
+  },
+  {
+    "id": 12,
+    "source": "Partie_1_Introduction_NLP",
+    "page": 13,
+    "morceau": 1,
+    "titre": "Stemming vs lemmatisation",
+    "texte": "Stemming vs lemmatisation Stemming Règles approximatives sur la forme du mot. « mangeraient » → « mang » (exemple simplifié) Lemmatisation Recherche de la forme canonique en contexte. « mangeraient » → « manger » Le stemming est souvent plus rapide ; la lemmatisation est généralement plus linguistique."
+  },
+  {
+    "id": 13,
+    "source": "Partie_1_Introduction_NLP",
+    "page": 14,
+    "morceau": 1,
+    "titre": "Corpus, labels et annotations",
+    "texte": "Corpus, labels et annotations Corpus Ensemble de documents utilisés pour une étude. Label Classe associée à un texte : positif / négatif. Annotation Segments ou catégories créés par une personne ou une règle. Qualité Cohérence, couverture, désaccord entre annotateurs."
+  },
+  {
+    "id": 14,
+    "source": "Partie_1_Introduction_NLP",
+    "page": 15,
+    "morceau": 1,
+    "titre": "Exercice 1 — Préparer un avis",
+    "texte": "Exercice 1 — Préparer un avis Texte : « Je n’ai PAS aimé ce service !!! » 1. Proposez une tokenisation simple. 2. Identifiez les éléments qui portent le sentiment. 3. Quels éléments éviter de supprimer ?"
+  },
+  {
+    "id": 15,
+    "source": "Partie_1_Introduction_NLP",
+    "page": 16,
+    "morceau": 1,
+    "titre": "Correction de l’exercice 1",
+    "texte": "Correction de l’exercice 1 Tokens possibles Je | n’ | ai | PAS | aimé | ce | service | ! | ! | ! Indices « n’ » + « PAS » = négation ; « !!! » = intensité. Décision Conserver la négation, tester l’effet des majuscules et de la ponctuation."
+  },
+  {
+    "id": 16,
+    "source": "Partie_1_Introduction_NLP",
+    "page": 17,
+    "morceau": 1,
+    "titre": "02 — Transformer le langage en nombres",
+    "texte": "02 — Transformer le langage en nombres 02 — Transformer lelangage en nombres Bag-of-Words · TFIDF · embeddings · contexte"
+  },
+  {
+    "id": 17,
+    "source": "Partie_1_Introduction_NLP",
+    "page": 18,
+    "morceau": 1,
+    "titre": "Pourquoi un vecteur ?",
+    "texte": "Pourquoi un vecteur ? Texte « excellent service » → vecteur numérique → modèle mathématique → prédiction. ▶ Chaque dimension encode une caractéristique ▶ Les vecteurs ont une taille exploitable par l’algorithme ▶ Une bonne représentation rapproche des textes pertinents ▶ Le choix de représentation influe sur les résultats"
+  },
+  {
+    "id": 18,
+    "source": "Partie_1_Introduction_NLP",
+    "page": 19,
+    "morceau": 1,
+    "titre": "Bag-of-Words : compter les occurrences",
+    "texte": "Bag-of-Words : compter les occurrences document bon service lent « bon service » 1 1 0 « service lent » 0 1 1 Facile à interpréter, mais ignore l’ordre des mots."
+  },
+  {
+    "id": 19,
+    "source": "Partie_1_Introduction_NLP",
+    "page": 20,
+    "morceau": 1,
+    "titre": "TFIDF : donner plus de poids aux mots distinctifs",
+    "texte": "TFIDF : donner plus de poids aux mots distinctifs TFIDF combine la fréquence dans le document et la rareté du terme dans le corpus. ▶ « service » apparaît partout : poids relatif souvent faible ▶ « remboursement » est rare : poids relatif souvent plus élevé ▶ La variante exacte de la formule dépend de l’outil ▶ TFIDF + régression logistique = baseline solide"
+  },
+  {
+    "id": 20,
+    "source": "Partie_1_Introduction_NLP",
+    "page": 21,
+    "morceau": 1,
+    "titre": "Embeddings : des vecteurs denses",
+    "texte": "Embeddings : des vecteurs denses Idée Représenter des mots ou textes avec des nombres appris. Similarité Des éléments proches en usage peuvent avoir des vecteurs voisins. Avantage Mieux capturer certaines relations sémantiques. Limite Proximité vectorielle ̸= compréhension parfaite."
+  },
+  {
+    "id": 21,
+    "source": "Partie_1_Introduction_NLP",
+    "page": 22,
+    "morceau": 1,
+    "titre": "Embeddings statiques vs contextuels",
+    "texte": "Embeddings statiques vs contextuels Statique « avocat » → généralement un vecteur fixe. Le sens métier / fruit est mélangé. Contextuel « L’avocat plaide » / « Je mange un avocat ». Le vecteur dépend de la phrase. BERT et les Transformers produisent des représentations sensibles au contexte."
+  },
+  {
+    "id": 22,
+    "source": "Partie_1_Introduction_NLP",
+    "page": 23,
+    "morceau": 1,
+    "titre": "Comparer les représentations",
+    "texte": "Comparer les représentations Méthode Ordre / contexte Interprétable Usage typique Bag-of-Words Non Oui Baseline simple TFIDF Non (sans n-grammes) Oui Classification / recherche Embedding contextuel Oui Moins NER / modèles modernes"
+  },
+  {
+    "id": 23,
+    "source": "Partie_1_Introduction_NLP",
+    "page": 24,
+    "morceau": 1,
+    "titre": "Exercice 2 — Construire une matrice BoW",
+    "texte": "Exercice 2 — Construire une matrice BoW Vocabulaire : {bon, rapide, lent} 1. D1 : « bon rapide » 2. D2 : « bon lent » 3. D3 : « rapide rapide » 4. Construire un vecteur de comptage pour chaque document."
+  },
+  {
+    "id": 24,
+    "source": "Partie_1_Introduction_NLP",
+    "page": 25,
+    "morceau": 1,
+    "titre": "Correction de l’exercice 2",
+    "texte": "Correction de l’exercice 2 D1 « bon rapide » 1, 1, 0 D2 « bon lent » 1, 0, 1 D3 « rapide rapide » 0, 2, 0"
+  },
+  {
+    "id": 25,
+    "source": "Partie_1_Introduction_NLP",
+    "page": 26,
+    "morceau": 1,
+    "titre": "03 — Entraîner et évaluer un modèle",
+    "texte": "03 — Entraîner et évaluer un modèle 03 — Entraîner et évaluer un modèle Classification · découpage des données · précision · rappel · F1"
+  },
+  {
+    "id": 26,
+    "source": "Partie_1_Introduction_NLP",
+    "page": 27,
+    "morceau": 1,
+    "titre": "Classification supervisée : le principe",
+    "texte": "Classification supervisée : le principe Textes annotés → TFIDF → Classificateur → Prédiction Exemple : « Offre gratuite ! » → spam ou non-spam"
+  },
+  {
+    "id": 27,
+    "source": "Partie_1_Introduction_NLP",
+    "page": 28,
+    "morceau": 1,
+    "titre": "Train, validation, test : trois rôles distincts",
+    "texte": "Train, validation, test : trois rôles distincts TRAIN Apprendre les paramètres du modèle. VALIDATION / DEV Choisir les hyperparamètres et comparer les variantes. TEST Estimer la généralisation une seule fois après sélection. Vigilance Éviter doublons, fuite de données et mauvais découpage."
+  },
+  {
+    "id": 28,
+    "source": "Partie_1_Introduction_NLP",
+    "page": 29,
+    "morceau": 1,
+    "titre": "Matrice de confusion",
+    "texte": "Matrice de confusion PRÉDIT RÉEL / PRÉDIT spam normal spam VP — Vrai positif FN — Faux négatif normal FP — Faux positif VN — Vrai négatif La diagonale correspond aux bonnes prédictions."
+  },
+  {
+    "id": 29,
+    "source": "Partie_1_Introduction_NLP",
+    "page": 30,
+    "morceau": 1,
+    "titre": "Précision, rappel et F1",
+    "texte": "Précision, rappel et F1 Précision = TP / TP + FP Précision : parmi les positifs prédits, combien sont corrects ? Rappel = TP / TP + FN Rappel : parmi les vrais positifs, combien sont retrouvés ? F1 = 2 × P × R / P + R F1 : moyenne harmonique qui équilibre précision et rappel."
+  },
+  {
+    "id": 30,
+    "source": "Partie_1_Introduction_NLP",
+    "page": 31,
+    "morceau": 1,
+    "titre": "Trois erreurs méthodologiques à éviter",
+    "texte": "Trois erreurs méthodologiques à éviter Fuite de données Ajuster TFIDF avant la séparation train/test. Test répété Choisir une variante parce qu’elle marche mieux sur le test. Score unique Ignorer déséquilibre, faux positifs et faux négatifs."
+  },
+  {
+    "id": 31,
+    "source": "Partie_1_Introduction_NLP",
+    "page": 32,
+    "morceau": 1,
+    "titre": "Installation des bibliothèques",
+    "texte": "Installation des bibliothèques Dans un terminal : python -m pip install nltk scikit-learn numpy pandas matplotlib gensim Dans Python (une seule fois) : import nltk nltk.download(\"punkt_tab\") nltk.download(\"stopwords\") Vérification : import sklearn, nltk print(sklearn.__version__, nltk.__version__)"
+  },
+  {
+    "id": 32,
+    "source": "Partie_1_Introduction_NLP",
+    "page": 33,
+    "morceau": 1,
+    "titre": "Quand utiliser chaque technique ?",
+    "texte": "Quand utiliser chaque technique ? Tokenisation : découper une phrase pour analyser ses unités. Normalisation : harmoniser la casse ou les espaces. Stopwords : parfois utiles en recherche ; conserver la négation pour le sen- timent. Stemming : recherche rapide, racines approximatives. Lemmatisation : formes canoniques avec analyse linguistique. BoW : petit corpus, baseline interprétable. TFIDF : recherche documentaire et classification classique. Word2Vec : proximité sémantique de mots sur corpus assez grand."
+  },
+  {
+    "id": 33,
+    "source": "Partie_1_Introduction_NLP",
+    "page": 34,
+    "morceau": 1,
+    "titre": "Tokenisation en Python",
+    "texte": "Tokenisation en Python from nltk.tokenize import wordpunct_tokenize # importe la fonction texte = \"Bonjour, NLP !\" # phrase d’entrée tokens = wordpunct_tokenize(texte) # découpe les unités print(tokens) # affiche le résultat Résultat : [\"Bonjour\", \",\", \"NLP\", \"!\"] À tester : remplacer la phrase par \"C’est l’été !\""
+  },
+  {
+    "id": 34,
+    "source": "Partie_1_Introduction_NLP",
+    "page": 35,
+    "morceau": 1,
+    "titre": "Exercice 3 — nettoyage et tokenisation",
+    "texte": "Exercice 3 — nettoyage et tokenisation ÉNONCÉ Texte : ” Le NLP, c’est TRÈS utile !!! ” 1. Supprimer les espaces au début et à la fin. 2. Passer en minuscules. 3. Découper en tokens. 4. Identifier ce qui peut être perdu si on supprime la ponctuation."
+  },
+  {
+    "id": 35,
+    "source": "Partie_1_Introduction_NLP",
+    "page": 36,
+    "morceau": 1,
+    "titre": "Correction de l’exercice 3",
+    "texte": "Correction de l’exercice 3 from nltk.tokenize import wordpunct_tokenize texte = \" Le NLP, c’est TRÈS utile !!! \" texte = texte.strip() # enlève les espaces extérieurs texte = texte.lower() # uniformise la casse tokens = wordpunct_tokenize(texte) # segmente print(tokens) # contrôle les unités Attention : \"!!!\" peut signaler une forte émotion."
+  },
+  {
+    "id": 36,
+    "source": "Partie_1_Introduction_NLP",
+    "page": 37,
+    "morceau": 1,
+    "titre": "Stemming avec NLTK",
+    "texte": "Stemming avec NLTK from nltk.stem.snowball import FrenchStemmer stemmer = FrenchStemmer() # algorithme pour le français mots = [\"manger\", \"mangeons\", \"mangé\"] for mot in mots: # traite chaque mot print(mot, \"→\", stemmer.stem(mot)) Utilisation : indexation, recherche lexicale. Limite : une racine n’est pas nécessairement un mot correct."
+  },
+  {
+    "id": 37,
+    "source": "Partie_1_Introduction_NLP",
+    "page": 38,
+    "morceau": 1,
+    "titre": "Lemmatisation avec spaCy",
+    "texte": "Lemmatisation avec spaCy Installer : python -m pip install spacy Puis : python -m spacy download fr_core_news_sm import spacy # bibliothèque linguistique nlp = spacy.load(\"fr_core_news_sm\") # modèle français doc = nlp(\"Les enfants mangent.\") # analyse du texte for token in doc: # parcourt les mots print(token.text, token.lemma_) # forme et lemme"
+  },
+  {
+    "id": 38,
+    "source": "Partie_2_BoW_TFIDF",
+    "page": 1,
+    "morceau": 1,
+    "titre": "Exercice 4 — stemming ou lemmatisation ?",
+    "texte": "Exercice 4 — stemming ou lemmatisation ? ÉNONCÉ Une bibliothèque doit retrouver des documents contenant « mangé », « mangeons », « manger ». Un outil grammatical doit restituer la forme de dictionnaire. 1. Choisir une technique pour chaque besoin. 2. Justifier. 3. Donner une limite de chacune."
+  },
+  {
+    "id": 39,
+    "source": "Partie_2_BoW_TFIDF",
+    "page": 2,
+    "morceau": 1,
+    "titre": "Correction 4 — raisonnement",
+    "texte": "Correction 4 — raisonnement 1. Recherche lexicale simple : stemming, rapide et approximatif. 2. Forme de dictionnaire : lemmatisation. 3. Stemming : risque de fusionner des mots distincts. 4. Lemmatisation : nécessite souvent un modèle linguistique ; peut se tromper. Conclusion : évaluer sur la tâche réelle."
+  },
+  {
+    "id": 40,
+    "source": "Partie_2_BoW_TFIDF",
+    "page": 3,
+    "morceau": 1,
+    "titre": "Exercice 5 — calculer BoW à la main",
+    "texte": "Exercice 5 — calculer BoW à la main ÉNONCÉ D1 = ”chat noir” D2 = ”chat blanc chat” Vocabulaire trié : blanc, chat, noir 1. Écrire le vecteur de D1. 2. Écrire le vecteur de D2. 3. Vérifier avec CountVectorizer."
+  },
+  {
+    "id": 41,
+    "source": "Partie_2_BoW_TFIDF",
+    "page": 4,
+    "morceau": 1,
+    "titre": "Correction 5 — calcul et code",
+    "texte": "Correction 5 — calcul et code D1 = [0, 1, 1] D2 = [1, 2, 0] from sklearn.feature_extraction.text import CountVectorizer docs = [\"chat noir\", \"chat blanc chat\"] v = CountVectorizer() X = v.fit_transform(docs) print(v.get_feature_names_out()) # blanc, chat, noir print(X.toarray()) # lignes D1 et D2"
+  },
+  {
+    "id": 42,
+    "source": "Partie_2_BoW_TFIDF",
+    "page": 5,
+    "morceau": 1,
+    "titre": "Bag-of-Words : fréquence et présence",
+    "texte": "Bag-of-Words : fréquence et présence ▶ Comptage : D = « chat chat mange » → chat = 2 ; mange = 1. ▶ Vocabulaire : [chat, mange] → vecteur de comptage 2, 1. ▶ Présente la présence ou absence du terme. ▶ Avantage : représentation simple, rapide et interprétable. ▶ Limite : ignore l’ordre, le contexte et les synonymes. ▶ Quand l’utiliser ? Baselines, classification simple, filtrage de textes."
+  },
+  {
+    "id": 43,
+    "source": "Partie_2_BoW_TFIDF",
+    "page": 6,
+    "morceau": 1,
+    "titre": "TFIDF : méthode de calcul en quatre étapes",
+    "texte": "TFIDF : méthode de calcul en quatre étapes 1. Construire le vocabulaire et compter TF(t,d), le nombre d’occurrences du terme t dans le document d. 2. Calculer df(t), le nombre de documents contenant le terme au moins une fois. 3. Calculer IDF(t) = ln(N / df(t)), où N est le nombre de documents. 4. Multiplier : TFIDF(t,d) = TF(t,d) × IDF(t)."
+  },
+  {
+    "id": 44,
+    "source": "Partie_2_BoW_TFIDF",
+    "page": 7,
+    "morceau": 1,
+    "titre": "TFIDF : exemple complet, étape 1 — corpus",
+    "texte": "TFIDF : exemple complet, étape 1 — corpus D1 = « chat chat dort » D2 = « chat mange » D3 = « chien dort » N = 3 ; vocabulaire = [chat, chien, dort, mange]. TF dans D1 : chat = 2 ; chien = 0 ; dort = 1 ; mange = 0. TF dans D2 : chat = 1 ; chien = 0 ; dort = 0 ; mange = 1. TF dans D3 : chat = 0 ; chien = 1 ; dort = 1 ; mange = 0."
+  },
+  {
+    "id": 45,
+    "source": "Partie_2_BoW_TFIDF",
+    "page": 8,
+    "morceau": 1,
+    "titre": "TFIDF : exemple complet, étape 2 — IDF",
+    "texte": "TFIDF : exemple complet, étape 2 — IDF df(chat) = 2 ; df(chien) = 1 ; df(dort) = 2 ; df(mange) = 1. IDF(chat) = ln(3/2) ≈ 0,4055. IDF(chien) = ln(3/1) ≈ 1,0986. IDF(dort) = ln(3/2) ≈ 0,4055. IDF(mange) = ln(3/1) ≈ 1,0986. → Les termes présents dans un seul document sont d’avantage pondérés."
+  },
+  {
+    "id": 46,
+    "source": "Partie_2_BoW_TFIDF",
+    "page": 9,
+    "morceau": 1,
+    "titre": "TFIDF : exemple complet, étape 3 — vecteurs",
+    "texte": "TFIDF : exemple complet, étape 3 — vecteurs Ordre des termes : [chat, chien, dort, mange]. D1 : 2 ×0,4055 ; 0 ; 1×0,4055 ; 0 = 0,8110 ; 0 ; 0,4055 ; 0. D2 : 1 ×0,4055 ; 0 ; 0 ; 1×1,0986 = 0,4055 ; 0 ; 0 ; 1,0986. D3 : 0 ; 1 ×1,0986 ; 1×0,4055 ; 0 = 0 ; 1,0986 ; 0,4055 ; 0. → Ces vecteurs sont non normalisés."
+  },
+  {
+    "id": 47,
+    "source": "Partie_2_BoW_TFIDF",
+    "page": 10,
+    "morceau": 1,
+    "titre": "Exercice TFIDF — à résoudre",
+    "texte": "Exercice TFIDF — à résoudre D1 = « pomme pomme rouge » ; D2 = « pomme verte » ; D3 = « verte rouge ». 1. Déterminer le vocabulaire trié. 2. Construire la matrice TF des trois documents. 3. Calculer df et IDF = ln(3/df) pour chaque mot. 4. Calculer les vecteurs TFIDF complets de D1, D2 et D3. 5. Identifier le mot de plus grand poids dans D1."
+  },
+  {
+    "id": 48,
+    "source": "Partie_2_BoW_TFIDF",
+    "page": 11,
+    "morceau": 1,
+    "titre": "Correction TFIDF — étapes 1 et 2",
+    "texte": "Correction TFIDF — étapes 1 et 2 Vocabulaire : [pomme, rouge, verte]. TFD1 = 2,1,0 ; TFD2 = 1,0,1 ; TFD3 = 0,1,1. df(pomme) = 2 ; df(rouge) = 2 ; df(verte) = 2. IDF de chaque terme = ln(3/2) ≈ 0,4055. → Les trois termes ont le même IDF."
+  },
+  {
+    "id": 49,
+    "source": "Partie_2_BoW_TFIDF",
+    "page": 12,
+    "morceau": 1,
+    "titre": "Correction TFIDF — étape 3 et interprétation",
+    "texte": "Correction TFIDF — étape 3 et interprétation D1 = 2 ×0,4055 ; 1×0,4055 ; 0 ≈ 0,811 ; 0,405 ; 0. D2 = 1 ×0,4055 ; 0 ; 1×0,4055 ≈ 0,405 ; 0 ; 0,405. D3 = 0 ; 1 ×0,4055 ; 1×0,4055 ≈ 0 ; 0,405 ; 0,405. Dans D1, « pomme » possède le poids le plus élevé. → L’IDF étant identique, c’est la répétition qui explique la différence."
+  },
+  {
+    "id": 50,
+    "source": "Partie_2_BoW_TFIDF",
+    "page": 13,
+    "morceau": 1,
+    "titre": "TFIDF : vérifier avec Python et les mêmes",
+    "texte": "TFIDF : vérifier avec Python et les mêmes conventions from sklearn.feature_extraction.text import CountVectorizer import numpy as np docs = ['pomme pomme rouge', 'pomme verte', 'verte rouge'] v = CountVectorizer() # Construit le vocabulaire et les fréquences tf = v.fit_transform(docs).toarray() # Matrice des comptages df = (tf > 0).sum(axis=0) # Documents contenant chaque mot idf = np.log(len(docs) / df) # IDF sans lissage print(v.get_feature_names_out(), (tf * idf).round(3))"
+  },
+  {
+    "id": 51,
+    "source": "Partie_3_Contexte_Mots",
+    "page": 1,
+    "morceau": 1,
+    "titre": "Cours NLP — Partie 3",
+    "texte": "Cours NLP — Partie 3 Comprendre le contexte des mots Analyse du contexte lexical et classification NLP"
+  },
+  {
+    "id": 52,
+    "source": "Partie_3_Contexte_Mots",
+    "page": 2,
+    "morceau": 1,
+    "titre": "Ce que nous avons déjà appris",
+    "texte": "Ce que nous avons déjà appris Nos premiers cours ont montré comment transformer des textes en nombres. 1. Découper Une phrase devient une liste de mots. Ex. : « chat mange » − →chat | mange. 2. Compter Bag-of-Words compte les mots. Ex. : chat chat − → chat = 2. 3. Pondérer TFIDF donne plus de poids à certains mots utiles. Aujourd’hui, nous allons regarder les mots autour du mot étudié."
+  },
+  {
+    "id": 53,
+    "source": "Partie_3_Contexte_Mots",
+    "page": 3,
+    "morceau": 1,
+    "titre": "Objectifs pédagogiques",
+    "texte": "Objectifs pédagogiques Trois tâches faciles à vérifier. 1. Repérer le contexte Trouver les mots proches de « avocat ». 2. Transformer le contexte Créer un tableau de nombres avec TFIDF. 3. Faire une prédiction Choisir « métier » ou « fruit » avec le machine learning."
+  },
+  {
+    "id": 54,
+    "source": "Partie_3_Contexte_Mots",
+    "page": 4,
+    "morceau": 1,
+    "titre": "« Avocat » : un mot, deux sens",
+    "texte": "« Avocat » : un mot, deux sens Le sens dépend des mots présents dans la phrase. MÉTIER « Un avocat parle au juge. » Indice principal : juge. FRUIT « Je mange un avocat. » Indice principal : mange. Ce ne sont pas les lettres du mot « avocat » qui changent : ce sont ses voisins."
+  },
+  {
+    "id": 55,
+    "source": "Partie_3_Contexte_Mots",
+    "page": 5,
+    "morceau": 1,
+    "titre": "Le contexte, c’est quoi ?",
+    "texte": "Le contexte, c’est quoi ? C’est simplement ce qui se trouve autour du mot étudié. « Un avocat prépare un contrat. » Mot étudié avocat Indices du contexte prépare, contrat"
+  },
+  {
+    "id": 56,
+    "source": "Partie_3_Contexte_Mots",
+    "page": 6,
+    "morceau": 1,
+    "titre": "Petite ou grande fenêtre ?",
+    "texte": "Petite ou grande fenêtre ? Changer la taille peut faire apparaître un indice important. Fenêtre = 2 Contexte : « un prépare un » Le mot contrat n’est pas conservé. Fenêtre = 4 Contexte : « un prépare un contrat » On garde un indice plus utile. Une fenêtre plus grande n’est pas toujours meilleure : elle peut aussi ajouter du bruit."
+  },
+  {
+    "id": 57,
+    "source": "Partie_3_Contexte_Mots",
+    "page": 7,
+    "morceau": 1,
+    "titre": "Un n-gramme : une suite de mots",
+    "texte": "Un n-gramme : une suite de mots Très simple : n indique le nombre de mots regroupés. Phrase : « Je mange un avocat » Unigrammes = 1 mot Je | mange | un | avocat Bigrammes = 2 mots Je mange | mange un | un avocat Le bigramme « pas bon » garde les deux mots ensemble."
+  },
+  {
+    "id": 58,
+    "source": "Partie_3_Contexte_Mots",
+    "page": 8,
+    "morceau": 1,
+    "titre": "TFIDF : donner un poids aux mots",
+    "texte": "TFIDF : donner un poids aux mots Certains mots aident plus que d’autres à distinguer les situations. Peu informatif « un », « le », « de » Ces mots apparaissent très sou- vent. Plus informatif « tribunal », « contrat », « salade » Ces mots indiquent un sujet. TFIDF transforme chaque contexte en un tableau de nombres."
+  },
+  {
+    "id": 59,
+    "source": "Partie_3_Contexte_Mots",
+    "page": 9,
+    "morceau": 1,
+    "titre": "Le programme apprend avec des exemples",
+    "texte": "Le programme apprend avec des exemples Chaque phrase d’entraînement possède une réponse connue. Exemples : MÉTIER « Un avocat aide son client. » « Un avocat prépare un contrat. » Exemples : FRUIT « Je mange un avocat. » « Cet avocat est dans la salade. » Le modèle cherche les mots souvent associés à chaque classe."
+  },
+  {
+    "id": 60,
+    "source": "Partie_3_Contexte_Mots",
+    "page": 10,
+    "morceau": 1,
+    "titre": "Classer « avocat » selon son contexte",
+    "texte": "Classer « avocat » selon son contexte Mots voisins de « avocat » − →TFIDF − →classe métier ou fruit. ENTRAÎNEMENT — 16 PHRASES Métier : « Un avocat prépare un contrat. » Fruit : « Cet avocat est dans la salade. » Indices : contrat, salade. TEST — 4 PHRASES INÉDITES « Un avocat rencontre le juge. » → métier (attendu) « Je coupe un avocat pour la salade. » → fruit (attendu) TFIDF : fit_transform sur les contextes des 16 exemples d’entraînement ; transform sur les contextes des 4 exemples de test."
+  },
+  {
+    "id": 61,
+    "source": "Partie_3_Contexte_Mots",
+    "page": 11,
+    "morceau": 1,
+    "titre": "De la phrase à la réponse",
+    "texte": "De la phrase à la réponse Cinq étapes, toujours dans le même ordre. 1 Phrase → 2 Mots voisins → 3 TFIDF → 4 Modèle ML → 5 Métier ou fruit Exemple : « Un avocat aide son client » − →indices − →nombres − → prédiction « métier »."
+  },
+  {
+    "id": 62,
+    "source": "Partie_3_Contexte_Mots",
+    "page": 12,
+    "morceau": 1,
+    "titre": "Un petit programme Python",
+    "texte": "Un petit programme Python 1. Préparer 16 phrases et deux classes. 2. Extraire Récupérer les mots voisins. 3. Apprendre TFIDF puis régression logistique. 4. Vérifier Afficher les résultats sur quatre tests. Installation : python -m pip install scikit-learn"
+  },
+  {
+    "id": 63,
+    "source": "Partie_3_Contexte_Mots",
+    "page": 13,
+    "morceau": 1,
+    "titre": "1 — Importer et préparer les exemples (métier)",
+    "texte": "1 — Importer et préparer les exemples (métier) tp_contexte.py from sklearn.feature_extraction.text import TfidfVectorizer from sklearn.linear_model import LogisticRegression from sklearn.metrics import accuracy_score train = [ \"Un avocat aide son client au tribunal.\", \"Cet avocat travaille au tribunal.\", \"Un avocat defend son client.\", \"Le juge ecoute un avocat.\", \"Un avocat prepare un contrat.\", \"Cet avocat connait la loi.\", \"Un avocat aide une entreprise.\", \"Un avocat parle au juge.\", Ces huit phrases parlent du métier. La liste continue sur la diapositive suivante."
+  },
+  {
+    "id": 64,
+    "source": "Partie_3_Contexte_Mots",
+    "page": 14,
+    "morceau": 1,
+    "titre": "2 — Ajouter les exemples sur le fruit",
+    "texte": "2 — Ajouter les exemples sur le fruit tp_contexte.py \"Je mange un avocat avec du citron.\", \"Cet avocat est dans la salade.\", \"Un avocat est un fruit vert.\", \"Le cuisinier coupe un avocat.\", \"Je mets un avocat dans le sandwich.\", \"On prepare une salade avec un avocat.\", \"Un avocat accompagne les tomates.\", \"Je choisis un avocat bien mur.\" ] y_train = [\"metier\"] * 8 + [\"fruit\"] * 8 Les 8 premières phrases sont « métier » et les 8 suivantes « fruit »."
+  },
+  {
+    "id": 65,
+    "source": "Partie_3_Contexte_Mots",
+    "page": 15,
+    "morceau": 1,
+    "titre": "3 — Préparer quatre phrases de test",
+    "texte": "3 — Préparer quatre phrases de test tp_contexte.py test = [ \"Un avocat discute avec son client.\", \"Un avocat rencontre le juge.\", \"Je coupe un avocat pour la salade.\", \"Cet avocat est un fruit.\" ] y_test = [\"metier\", \"metier\", \"fruit\", \"fruit\"] Ces phrases servent à vérifier le modèle, pas à l’entraîner."
+  },
+  {
+    "id": 66,
+    "source": "Partie_3_Contexte_Mots",
+    "page": 16,
+    "morceau": 1,
+    "titre": "4 — Récupérer les mots voisins",
+    "texte": "4 — Récupérer les mots voisins tp_contexte.py def contexte(phrase, rayon=4): mots = phrase.lower().replace(\".\", \"\").split() i = mots.index(\"avocat\") avant = mots[max(0, i-rayon):i] apres = mots[i+1:i+1+rayon] return \" \".join(avant + apres) print(\"Exemple metier :\", contexte(train[0])) print(\"Exemple fruit :\", contexte(train[8])) La fonction garde au maximum 4 mots avant et 4 mots après « avocat »."
+  },
+  {
+    "id": 67,
+    "source": "Partie_3_Contexte_Mots",
+    "page": 17,
+    "morceau": 1,
+    "titre": "5 — Construire les vecteurs TFIDF",
+    "texte": "5 — Construire les vecteurs TFIDF tp_contexte.py vectoriseur = TfidfVectorizer(ngram_range=(1, 2)) X_train = vectoriseur.fit_transform( [contexte(p) for p in train] ) X_test = vectoriseur.transform( [contexte(p) for p in test] ) print(\"Taille TF-IDF :\", X_train.shape) 1, 2 = mots seuls + groupes de 2 mots ; fit seulement sur train."
+  },
+  {
+    "id": 68,
+    "source": "Partie_3_Contexte_Mots",
+    "page": 18,
+    "morceau": 1,
+    "titre": "6 — Apprendre et comparer les réponses",
+    "texte": "6 — Apprendre et comparer les réponses tp_contexte.py modele = LogisticRegression(max_iter=1000, random_state=42) modele.fit(X_train, y_train) predictions = modele.predict(X_test) for phrase, attendu, predit in zip(test, y_test, predictions): print(\"Attendu :\", attendu, \"| Prédit :\", predit, \"|\", phrase) print(\"Score :\", accuracy_score(y_test, predictions)) fit = apprendre ; predict = prédire ; accuracy_score = proportion de réponses justes."
+  },
+  {
+    "id": 69,
+    "source": "Partie_3_Contexte_Mots",
+    "page": 19,
+    "morceau": 1,
+    "titre": "7 — Essayer une nouvelle phrase",
+    "texte": "7 — Essayer une nouvelle phrase tp_contexte.py nouvelle_phrase = \"Un avocat signe un contrat.\" nouveau_x = vectoriseur.transform( [contexte(nouvelle_phrase)] ) print(\"Nouvelle prédiction :\", modele.predict(nouveau_x)[0]) La nouvelle phrase suit exactement les mêmes étapes que le test."
+  },
+  {
+    "id": 70,
+    "source": "Partie_3_Contexte_Mots",
+    "page": 20,
+    "morceau": 1,
+    "titre": "Ce que le programme affiche",
+    "texte": "Ce que le programme affiche Résultat de l’exécution du petit corpus fourni. Tableau TFIDF 16 phrases d’entraînement 94 caractéristiques. Test sur 4 phrases 4 bonnes réponses sur 4 Score affiché : 1,00. Attention : 4 bonnes réponses ne prouvent pas une performance générale."
+  },
+  {
+    "id": 71,
+    "source": "Partie_3_Contexte_Mots",
+    "page": 21,
+    "morceau": 1,
+    "titre": "Modifier deux lignes du TP",
+    "texte": "Modifier deux lignes du TP Faire une hypothèse avant d’exécuter. Test A Changer rayon=4 en rayon=2. Quels mots risque-t-on de perdre ? Test B Changer ngram_range=(1, 2 en 1, 1. Qu’est-ce qui disparaît ?"
+  },
+  {
+    "id": 72,
+    "source": "Partie_3_Contexte_Mots",
+    "page": 22,
+    "morceau": 1,
+    "titre": "Comprendre les deux modifications",
+    "texte": "Comprendre les deux modifications Le score ne change pas forcément à chaque essai. Rayon plus petit Moins de voisins. Certains mots utiles peuvent man- quer. Unigrammes seuls Plus de bigrammes. On perd des groupes comme « au tribunal ». Il faut exécuter et comparer, sans promettre que le score va monter ou baisser."
+  },
+  {
+    "id": 73,
+    "source": "Partie_4_Word2Vec",
+    "page": 1,
+    "morceau": 1,
+    "titre": "Cours NLP — Partie 4 : Word2Vec",
+    "texte": "Cours NLP — Partie 4 : Word2Vec Une phrase avec « avocat » → un contexte numérique → une décision. Sens « métier » « Un avocat parle au juge. » → indice : juge Sens « fruit » « Je mange un avocat. » → indice : mange Phrase Mots vois ins TF-IDF Modèle ML Classe Cours 3 : classer le sens avec des nombres | Nouveau cours : apprendre un vecteur pour chaque mot"
+  },
+  {
+    "id": 74,
+    "source": "Partie_4_Word2Vec",
+    "page": 2,
+    "morceau": 1,
+    "titre": "Word2Vec : apprendre des vecteurs de mots",
+    "texte": "Word2Vec : apprendre des vecteurs de mots Des mots aux coordonnées numériques : capturer des régularités d’usage. WORD 2 VEC Mot → vecteur dense → comparaison numérique Exemple : « chat » → [0,28 ; −0,14 ; 0,51 ; …]"
+  },
+  {
+    "id": 75,
+    "source": "Partie_4_Word2Vec",
+    "page": 3,
+    "morceau": 1,
+    "titre": "Pourquoi dépas s er le comptage des mots ?",
+    "texte": "Pourquoi dépas s er le comptage des mots ? Deux termes différents peuvent être proches par leur usage. Bag-of-Words / TF -IDF « chat » et « félin » occupent des colonnes différentes. Leur proximité sémantique n’est pas directement encodée. Word2Vec Les contextes d’emploi servent à apprendre des vecteurs. « chat » et « félin » peuvent être proches. Deux mots ≠ deux significations forcément indépendantes"
+  },
+  {
+    "id": 76,
+    "source": "Partie_4_Word2Vec",
+    "page": 4,
+    "morceau": 1,
+    "titre": "Une idée centrale : le s ens vient de l’us age",
+    "texte": "Une idée centrale : le s ens vient de l’us age Des mots observés dans des environnements similaires peuvent avoir des vecteurs proches. Phrase A « Le chat dort dans la maison. » Phrase B « Le chien dort dans la maison. » Contextes similaires Hypothèse distributionnelle : ce que les mots font dans le texte renseigne leur représentation."
+  },
+  {
+    "id": 77,
+    "source": "Partie_4_Word2Vec",
+    "page": 5,
+    "morceau": 1,
+    "titre": "L a fenêtre de contexte : qui entoure le mot ?",
+    "texte": "L a fenêtre de contexte : qui entoure le mot ? Phrase : « le chat dort sur le canapé » — rayon = 2. le chat dort sur le canapé Voisins retenus : chat · le · sur · le Mot central : dort"
+  },
+  {
+    "id": 78,
+    "source": "Partie_4_Word2Vec",
+    "page": 6,
+    "morceau": 1,
+    "titre": "CB OW et S kip-gram : deux façons d’apprendre",
+    "texte": "CB OW et S kip-gram : deux façons d’apprendre Même corpus, même notion de voisinage — mais des prédictions inversées. C BOW VOISINS → MOT CENTRAL « chat », « sur » → « dort » Skip-gram MOT CENTRAL → VOISINS « dort » → « chat », « sur » Les vecteurs sont ajustés grâce aux erreurs de prédiction"
+  },
+  {
+    "id": 79,
+    "source": "Partie_4_Word2Vec",
+    "page": 7,
+    "morceau": 1,
+    "titre": "CB OW — s chéma détaillé du fonctionnement",
+    "texte": "CB OW — s chéma détaillé du fonctionnement Entrée : mots voisins • Sortie : mot central attendu. le chat sur le Moyenne des vecteurs Couche de prédiction « dort » = cible (schéma conceptuel simplifié)"
+  },
+  {
+    "id": 80,
+    "source": "Partie_4_Word2Vec",
+    "page": 8,
+    "morceau": 1,
+    "titre": "CB OW — trois étapes à retenir",
+    "texte": "CB OW — trois étapes à retenir E xemple : « le chat [dort] sur le canapé ». 1 Lire les voisins le · chat · sur · le 2 Combiner leurs vecteurs une représentation du contexte 3 Prédire le centre dort L’entraînement ajuste les vecteurs pour mieux retrouver les centres observés."
+  },
+  {
+    "id": 81,
+    "source": "Partie_4_Word2Vec",
+    "page": 9,
+    "morceau": 1,
+    "titre": "S kip-gram — s chéma détaillé du fonctionnement",
+    "texte": "S kip-gram — s chéma détaillé du fonctionnement E ntrée : mot central • S orties d’apprentissage : mots voisins. « dort » Vecteur du mot central Scores des mots du vocabulaire le chat sur le Les flèches représentent des cibles de voisinage, pas quatre sorties physiques simultanées."
+  },
+  {
+    "id": 82,
+    "source": "Partie_4_Word2Vec",
+    "page": 10,
+    "morceau": 1,
+    "titre": "S kip-gram — les exemples d’entraînement",
+    "texte": "S kip-gram — les exemples d’entraînement Phrase : « le chat dort sur le canapé » · centre = « dort ». Mot central Mot voisin Paire observée dort le (dort, le) dort chat (dort, chat) dort sur (dort, sur) dort le (dort, le) Le modèle apprend à rapprocher des mots associés dans les contextes."
+  },
+  {
+    "id": 83,
+    "source": "Partie_4_Word2Vec",
+    "page": 11,
+    "morceau": 1,
+    "titre": "CB OW vers us S kip-gram",
+    "texte": "CB OW vers us S kip-gram Même objectif final : apprendre de bons vecteurs de mots. Critère C BOW S kip-gram Entrée Mots voisins Mot central Prédiction Mot central Mots voisins Exemple chat, sur → dort dort → chat, sur Interprétation Deviner le mot masqué Deviner ses voisins À retenir Le sens des flèches change ; les deux apprennent à partir du corpus."
+  },
+  {
+    "id": 84,
+    "source": "Partie_4_Word2Vec",
+    "page": 12,
+    "morceau": 1,
+    "titre": "À l’intérieur : la table des embeddings",
+    "texte": "À l’intérieur : la table des embeddings S chéma conceptuel : vocabulaire de V mots → vecteurs de dimension d. Mot « chat » Identifiant du mot Lecture d’une ligne Matrice d’embeddings E ∈ ℝ^(V × d) chat Ex. : V = 10 000, d = 100 → 100 nombres pour « chat »"
+  },
+  {
+    "id": 85,
+    "source": "Partie_4_Word2Vec",
+    "page": 13,
+    "morceau": 1,
+    "titre": "Apprendre efficacement : negative s ampling",
+    "texte": "Apprendre efficacement : negative s ampling Exemple Skip-gram : distinguer une vraie paire de paires artificielles. Mot central : « dort » Paire observée (+) dort — chat E xemple artificiel (−) dort — ordinateur E xemple artificiel (−) dort — kilomètre On ajuste les vecteurs pour mieux distinguer paires observées et échantillons négatifs."
+  },
+  {
+    "id": 86,
+    "source": "Partie_4_Word2Vec",
+    "page": 14,
+    "morceau": 1,
+    "titre": "R és ultat : un es pace vectoriel",
+    "texte": "R és ultat : un es pace vectoriel S chéma illustratif en 2D — les vecteurs réels ont souvent bien plus de dimensions. chat chien félin ordinateur clavier écran Lecture Mots liés à des contextes comparables : positions parfois proches. Positions dessinées à titre pédagogique, non calculées à partir d’un corpus."
+  },
+  {
+    "id": 87,
+    "source": "Partie_4_Word2Vec",
+    "page": 15,
+    "morceau": 1,
+    "titre": "Mes urer la proximité : s imilarité cos inus",
+    "texte": "Mes urer la proximité : s imilarité cos inus Comparer l’orientation de deux vecteurs plutôt que le nombre de mots. cos( a, b ) = ( a · b ) / ( ||a|| × ||b|| ) Exemple A a = (1 , 0) ; b = (1 , 0) Cosinus = 1 → même direction Exemple B a = (1 , 0) ; c = (0, 1 ) Cosinus = 0 → orthogonaux Les vecteurs sont des exemples mathématiques, pas des mots entraînés."
+  },
+  {
+    "id": 88,
+    "source": "Partie_4_Word2Vec",
+    "page": 16,
+    "morceau": 1,
+    "titre": "Ce que Word2Vec peut révéler… et ce qu’il ne garantit pas",
+    "texte": "Ce que Word2Vec peut révéler… et ce qu’il ne garantit pas Une proximité de vecteurs est un indice statistique, pas une définition. Ce qu’on peut explorer • Voisins d’un terme • Groupes de mots liés • Relations lexicales récurrentes Ce qu’il faut vérifier • Le corpus d’entraînement • Les biais et la polysémie • Le contexte d’application La proximité ne prouve ni s ynonymie ni compréhens ion du langage."
+  },
+  {
+    "id": 89,
+    "source": "Partie_4_Word2Vec",
+    "page": 17,
+    "morceau": 1,
+    "titre": "L imite es s entielle : « avocat » a deux s ens",
+    "texte": "L imite es s entielle : « avocat » a deux s ens Word2Vec classique apprend généralement un seul vecteur par mot du vocabulaire. Métier « Un avocat défend son client. » Fruit « Je mange un avocat mûr. » Un vecteur « avocat » Le contexte sert à l’entraînement, mais l’embedding final standard n’est pas recalculé pour chaque phrase."
+  },
+  {
+    "id": 90,
+    "source": "Partie_4_Word2Vec",
+    "page": 18,
+    "morceau": 1,
+    "titre": "Cas d’utilis ation de Word2Vec",
+    "texte": "Cas d’utilis ation de Word2Vec Les embeddings peuvent servir de caractéristiques dans d’autres systèmes NLP . Recherche Étendre une requête avec des termes voisins Classification Fournir des caractéristiques à un modèle ML E xploration Observer des groupes de mots d’un corpus Domaines spécialisés Étudier un vocabulaire biomédical ou juridique"
+  },
+  {
+    "id": 91,
+    "source": "Partie_4_Word2Vec",
+    "page": 19,
+    "morceau": 1,
+    "titre": "Quelles données pour entraîner Word2Vec ?",
+    "texte": "Quelles données pour entraîner Word2Vec ? On apprend à partir de phrases tokenisées, même sans étiquettes de classe. Corpus d’entraînement « le chat mange » « le chien mange » « le chat dort » … de nombreuses phrases Préparation 1. Découper en tokens 2. Fixer le vocabulaire 3. Choisir window et vector_size Pas bes oin de labels « pos itif », « métier » ou « fruit » pour l’entraînement Word2Vec."
+  },
+  {
+    "id": 92,
+    "source": "Partie_4_Word2Vec",
+    "page": 20,
+    "morceau": 1,
+    "titre": "TP Python — entraîner un petit Word2Vec",
+    "texte": "TP Python — entraîner un petit Word2Vec Une démonstration de syntaxe, pas un corpus suffisamment grand pour une vraie application. from gensim.models import Word2Vec corpus = [ \"le chat dort dans la maison\".split(), \"le chien dort dans la maison\".split(), \"le chat mange dans la cuisine\".split(), \"le chien mange dans la cuisine\".split(), \"un chat joue avec un chien\".split(), ] modele = Word2Vec(corpus, vector_ size=50, window=2, min_count=1, sg=1, epochs=200, workers=1, seed=42) Installer : python -m pip install gensim"
+  },
+  {
+    "id": 93,
+    "source": "Partie_4_Word2Vec",
+    "page": 21,
+    "morceau": 1,
+    "titre": "TP Python — lire et comparer les vecteurs",
+    "texte": "TP Python — lire et comparer les vecteurs Accès à un mot, taille du vecteur et similarité cosinus. vecteur_chat = modele.wv[\"chat\"] print(\"Taille :\", vecteur_chat.shape) score = modele.wv.similarity(\"chat\", \"chien\") print(\"Similarité :\", score) voisins = modele.wv.most_ similar(\"chat\", topn=3) print(\"Voisins :\", voisins) Attendu pour la taille : (50,) · S imilarités variables s elon le corpus ."
+  },
+  {
+    "id": 94,
+    "source": "Partie_4_Word2Vec",
+    "page": 22,
+    "morceau": 1,
+    "titre": "Les paramètres ess entiels de Word2Vec",
+    "texte": "Les paramètres ess entiels de Word2Vec Un paramètre modifie la représentation ou les exemples d’apprentissage. Paramètre Rôle Exemple vector_s ize Dimension des embeddings 50 / 100 / 300 window Portée des mots voisins 2 ou 5 min_count Fréquence minimale du vocabulaire 1 pour le TP sg CBOW (0) ou Skip-gram (1) sg=1 epochs Nombre de passages sur le corpus 200 pour la démo"
+  },
+  {
+    "id": 95,
+    "source": "Partie_4_Word2Vec",
+    "page": 23,
+    "morceau": 1,
+    "titre": "TP — trois expériences à réalis er",
+    "texte": "TP — trois expériences à réalis er Modifier un seul paramètre à la fois et comparer les sorties. Expérience A sg=1 → sg=0 Comparer S kip-gram et CBOW. Expérience B window=2 → 4 Observer l’effet du voisinage. Expérience C vector_size=50 → 20 Vérifier la dimension. Comparer la forme des vecteurs, les similarités et les voisins affichés."
+  },
+  {
+    "id": 96,
+    "source": "Partie_4_Word2Vec",
+    "page": 24,
+    "morceau": 1,
+    "titre": "R éférences et prolongements",
+    "texte": "R éférences et prolongements Des sources pour revoir l’architecture et reproduire le code. Hajiba IFRAH | ESIAI | Cours NLP 26 Mikolov et al. (2013) Efficient Estimation of Word Representations in Vector Space — arxiv.org/abs/1301.3781 Mikolov et al. (2013) Distributed Representations of Words and Phrases — arxiv.org/abs/1310.4546 Gensim — documentation Word2Vec radimrehurek.com/gensim/models/word2vec.html"
+  }
+]
