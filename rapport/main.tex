@@ -114,8 +114,8 @@ exécutée à chaque question.
     \node[bloc, right=of dec] (ind) {Index TF-IDF};
     \node[bloc, below=1.6cm of pdf] (que) {Question};
     \node[bloc, right=of que] (pre) {Prétraitement};
-    \node[bloc, right=of pre] (rec) {Similarité cosinus};
-    \node[bloc, right=of rec] (rep) {Réponse et sources};
+    \node[bloc, right=of pre] (rec) {Recherche cosinus};
+    \node[bloc, right=of rec] (rep) {LLM : réponse et sources};
     \draw[fleche] (pdf) -- (ext);
     \draw[fleche] (ext) -- (dec);
     \draw[fleche] (dec) -- (ind);
@@ -129,46 +129,54 @@ exécutée à chaque question.
 \end{figure}
 
 Le projet est écrit en Python. Il utilise \texttt{pypdf} pour l'extraction,
-\texttt{scikit-learn} pour la représentation TF-IDF, \texttt{joblib} pour la
-sauvegarde de l'index et \texttt{Streamlit} pour l'interface.
+l'OCR de Windows pour les pages composées d'images, \texttt{scikit-learn} pour la
+représentation TF-IDF, \texttt{joblib} pour la sauvegarde de l'index, l'API Groq
+pour la génération et \texttt{Streamlit} pour l'interface.
 
 % ==================== DONNEES ====================
 \chapter{Données et indexation}
 
 \section{Corpus}
-Le tableau~\ref{tab:corpus} montre que quatre des cinq documents contiennent un
+Le tableau~\ref{tab:corpus} présente les cinq documents. Quatre contiennent un
 texte exploitable. Les 22 pages de la partie 5 sont constituées d'images :
-\texttt{pypdf} n'en extrait presque aucun caractère.
+\texttt{pypdf} n'en extrait presque aucun caractère, d'où le recours à l'OCR.
 
 \begin{table}[ht]
   \centering
   \caption{Contenu du corpus}
   \label{tab:corpus}
-  \begin{tabular}{lrr}
+  \begin{tabular}{lrl}
     \toprule
-    Document & Pages & Pages indexées \\
+    Document & Pages & Extraction \\
     \midrule
-    Partie 1 : introduction au NLP & 38 & 38 \\
-    Partie 2 : BoW et TF-IDF & 13 & 13 \\
-    Partie 3 : contexte des mots & 22 & 22 \\
-    Partie 4 : Word2Vec & 24 & 24 \\
-    Partie 5 : NER & 22 & 0 \\
+    Partie 1 : introduction au NLP & 38 & Texte \\
+    Partie 2 : BoW et TF-IDF & 13 & Texte \\
+    Partie 3 : contexte des mots & 22 & Texte \\
+    Partie 4 : Word2Vec & 24 & Texte, mots réparés \\
+    Partie 5 : NER & 22 & OCR \\
     \midrule
-    Total & 119 & 97 \\
+    Total & 119 & 119 pages indexées \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-\afaire{OCR de la partie 5, puis mise à jour du tableau}
-
 \section{Extraction et découpage}
 Le texte est extrait page par page. Le pied de page répété et les espaces
-superflus sont supprimés, et les pages de moins de 30 caractères sont écartées.
+superflus sont supprimés. Deux problèmes ont demandé un traitement particulier :
+\begin{itemize}
+  \item \textbf{Mots coupés (partie 4).} L'extraction produisait « s ens » au lieu
+        de « sens ». Le mode \texttt{layout} de \texttt{pypdf} place mieux les
+        espaces, mais mélange les colonnes. On conserve donc l'ordre du mode normal
+        et on reprend les espaces du mode \texttt{layout}.
+  \item \textbf{Pages en images (partie 5).} Une page de moins de 30 caractères est
+        envoyée à l'OCR français de Windows. Le logo et le pied de page sont
+        effacés au préalable, et l'image est agrandie deux fois.
+\end{itemize}
 
 Chaque page est ensuite découpée en passages de 120 mots au maximum, avec un
 chevauchement de 20 mots pour conserver le contexte. Les passages de moins de
-10 mots sont ignorés. Les diapositives étant courtes, on obtient 97 passages,
-soit un par page, d'une longueur moyenne d'environ 51 mots.
+10 mots sont ignorés. Les diapositives étant courtes, on obtient 119 passages,
+soit un par page, d'une longueur moyenne d'environ 49 mots.
 
 \section{Prétraitement}
 Le même prétraitement est appliqué aux passages et aux questions, afin que leurs
@@ -195,7 +203,7 @@ nombre de passages et $\mathrm{df}_t$ le nombre de passages contenant $t$.
 
 L'index prend en compte les mots seuls et les paires de mots. Le titre de chaque
 diapositive est ajouté trois fois, car il résume son sujet. La matrice obtenue
-contient 97 lignes et 3\,691 colonnes.
+contient 119 lignes et 4\,481 colonnes.
 
 % ==================== RECHERCHE ====================
 \chapter{Recherche, réponse et interface}
@@ -216,14 +224,24 @@ meilleurs = scores.argsort()[::-1][:k]
 \end{lstlisting}
 
 \section{Construction de la réponse}
-La version actuelle est extractive : elle affiche le texte du meilleur passage,
-sa source, sa page et son score, puis propose les autres passages trouvés.
+La question et les passages retenus, numérotés, sont envoyés au modèle
+\texttt{openai/gpt-oss-120b} par l'API Groq. Un modèle hébergé a été préféré à un
+modèle local, car la machine de développement n'a pas de carte graphique dédiée.
 
-\afaire{génération par un LLM : modèle choisi, prompt, gestion des erreurs}
+Les consignes demandent au modèle de :
+\begin{itemize}
+  \item répondre uniquement à partir des passages fournis ;
+  \item citer le passage utilisé sous la forme [1] ou [2] ;
+  \item signaler que la réponse n'est pas dans le cours si les passages ne
+        suffisent pas.
+\end{itemize}
+La température est fixée à 0,2 pour limiter la part de hasard. Si l'API est
+indisponible, le chatbot affiche directement le meilleur passage trouvé. La clé
+d'accès est lue dans un fichier \texttt{.env}, exclu du dépôt Git.
 
 \section{Interface}
 L'interface Streamlit conserve l'historique de la conversation. L'utilisateur
-peut choisir le nombre de passages affichés, de 1 à 5, et effacer la conversation.
+peut choisir le nombre de passages utilisés, de 1 à 5, et effacer la conversation.
 
 % Decommenter apres avoir ajoute l'image dans rapport/images/
 % \begin{figure}[ht]
@@ -236,58 +254,91 @@ peut choisir le nombre de passages affichés, de 1 à 5, et effacer la conversat
 % ==================== EVALUATION ====================
 \chapter{Évaluation}
 
-\section{Premiers essais}
-Le tableau~\ref{tab:essais} présente quelques essais manuels. Ils illustrent le
-comportement du système, mais ne constituent pas une mesure de sa qualité.
+\section{Protocole}
+La recherche est évaluée sur 34 questions : 30 portent sur le cours et ont une ou
+plusieurs pages attendues, 4 sont hors sujet. Trois passages sont demandés pour
+chaque question ($k = 3$). Les mesures sont :
+\begin{itemize}
+  \item \textbf{hit@k} : proportion de questions pour lesquelles une page attendue
+        figure parmi les $k$ premiers résultats ;
+  \item \textbf{MRR@k} (\emph{Mean Reciprocal Rank}) : moyenne de l'inverse du rang
+        de la première page attendue, comptée 0 si elle est absente ;
+  \item \textbf{refus corrects} : proportion de questions hors sujet pour lesquelles
+        la recherche ne renvoie aucun passage.
+\end{itemize}
+
+\section{Résultats de la recherche}
+\begin{table}[ht]
+  \centering
+  \caption{Scores de la recherche}
+  \label{tab:scores}
+  \begin{tabular}{lrl}
+    \toprule
+    Mesure & Score & Détail \\
+    \midrule
+    hit@1 & 0,90 & 27 questions sur 30 \\
+    hit@3 & 1,00 & 30 questions sur 30 \\
+    MRR@3 & 0,94 & 30 questions \\
+    Refus corrects & 0,50 & 2 questions sur 4 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+D'après le tableau~\ref{tab:scores}, une page attendue figure toujours parmi les
+trois passages transmis au modèle. Ce résultat est à nuancer : les questions ont été
+rédigées à partir des diapositives et reprennent souvent leur vocabulaire. Des
+questions formulées plus librement donneraient probablement des scores plus bas.
+
+Deux questions hors sujet ne sont pas écartées par la recherche. Par exemple,
+« Quelle est la capitale du Maroc ? » renvoie une diapositive où le Maroc sert
+d'exemple d'entité.
+
+\section{Essais de génération}
+Trois questions ont été posées au système complet. Ces essais illustrent son
+comportement, mais ne mesurent pas la qualité des réponses.
 
 \begin{table}[ht]
   \centering
-  \caption{Premier résultat renvoyé pour quelques questions}
-  \label{tab:essais}
-  \begin{tabularx}{\textwidth}{XXrl}
+  \caption{Réponses du système complet}
+  \label{tab:generation}
+  \begin{tabularx}{\textwidth}{lX}
     \toprule
-    Question & Premier passage & Score & Pertinent \\
+    Question & Comportement observé \\
     \midrule
-    C'est quoi TF-IDF ? & Partie 3, page 8 & 0,158 & Oui \\
-    Différence entre CBOW et Skip-gram ? & Partie 4, page 6 & 0,271 & Oui \\
-    Qu'est-ce que la tokenisation ? & Partie 1, page 11 & 0,230 & Oui \\
-    C'est quoi le NER ? & Partie 1, page 23 & 0,126 & Non \\
-    Bonjour & Partie 1, page 34 & 0,201 & Non \\
-    Recette de couscous & Aucun & -- & Refus correct \\
+    C'est quoi TF-IDF ? & Définition correcte, deux passages cités \\
+    C'est quoi le NER ? & Définition correcte, un passage cité \\
+    Quelle est la capitale du Maroc ? & Refus : réponse absente du cours \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
-L'échec sur le NER s'explique par l'absence de la partie 5 dans l'index. Pour
-« Bonjour », le mot apparaît dans un exemple de code du cours : le système
-rapproche des mots, sans comprendre l'intention de l'utilisateur.
-
-\section{Protocole}
-L'évaluation utilisera un jeu de questions dont la page attendue est connue.
-Deux mesures sont prévues :
-\begin{itemize}
-  \item la \textbf{précision@k} : proportion de passages pertinents parmi les
-        $k$ premiers résultats ;
-  \item le \textbf{MRR} (\emph{Mean Reciprocal Rank}) : moyenne de l'inverse du
-        rang du premier passage pertinent.
-\end{itemize}
-
-\section{Résultats}
-\afaire{tableau des scores et analyse des erreurs}
+Pour la capitale du Maroc, le modèle refuse alors que la recherche avait renvoyé un
+passage : il constitue un second filtre. En revanche, il a développé le sigle TF-IDF
+en anglais alors que ce développement ne figure pas dans les passages transmis. La
+consigne de se limiter au cours n'est donc pas toujours strictement respectée.
 
 % ==================== CONCLUSION ====================
 \chapter{Limites et conclusion}
 
 \section{Limites}
 \begin{itemize}
-  \item La partie 5 n'est pas indexée, faute de texte exploitable.
-  \item Certains mots de la partie 4 sont coupés à l'extraction
-        (« s ens » au lieu de « sens »), ce qui gêne la recherche.
+  \item L'OCR n'est pas parfait : le code Python d'une diapositive de la partie 5
+        est mal reconnu, et « I-PER » est lu « 1-PER ».
+  \item La génération dépend d'une connexion Internet et d'un service externe.
+  \item Chaque question est traitée seule : le chatbot ne tient pas compte des
+        messages précédents.
   \item TF-IDF compare des mots et non leur sens : un synonyme absent du cours
         n'est pas reconnu.
 \end{itemize}
 
 \section{Conclusion}
-\afaire{bilan, à rédiger une fois les résultats obtenus}
+Le projet fournit un chatbot qui répond en français à partir des cinq parties du
+cours et cite ses sources. Une page attendue est retrouvée parmi les trois premiers
+passages pour les 30 questions de test. L'OCR a rendu interrogeable la partie sur le
+NER, auparavant absente de l'index.
+
+Trois améliorations sont envisageables : élargir le jeu de test avec des questions
+rédigées par des étudiants, comparer TF-IDF à une recherche par embeddings, et
+évaluer la fidélité des réponses générées.
 
 \end{document}
