@@ -1,0 +1,293 @@
+\documentclass[12pt,a4paper]{report}
+
+% ---------- Langue et mise en page ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{microtype}
+
+% ---------- Contenu ----------
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{positioning,babel}
+\usepackage[hidelinks]{hyperref}
+
+% Le code dans lstlisting doit rester sans accents (limite de listings)
+\lstset{
+  language=Python,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{blue!70!black},
+  commentstyle=\color{green!40!black},
+  stringstyle=\color{red!60!black},
+  frame=single,
+  breaklines=true,
+  showstringspaces=false
+}
+
+% Marque visible pour les parties restantes : chercher \afaire avant de rendre
+\newcommand{\afaire}[1]{\textcolor{red}{\textbf{[À compléter : #1]}}}
+
+\begin{document}
+
+% ==================== PAGE DE GARDE ====================
+\begin{titlepage}
+  \centering
+  {\Large ESIAI\par}
+  \vspace{3cm}
+  {\Huge\bfseries Chatbot du cours NLP\par}
+  \vspace{0.6cm}
+  {\Large Recherche et réponse à partir de supports de cours\par}
+  \vspace{3cm}
+  {\large\textbf{Réalisé par}\par}
+  \vspace{0.3cm}
+  {\large Ayman Tabissi (Scrum Master)\\
+   Khalil Ejjahel\\
+   Mohammed Srhir\par}
+  \vspace{1.5cm}
+  {\large\textbf{Encadré par}\par}
+  \vspace{0.3cm}
+  {\large Hajiba Ifrah\par}
+  \vfill
+  {\large Année universitaire 2026--2027\par}
+\end{titlepage}
+
+\tableofcontents
+
+% ==================== INTRODUCTION ====================
+\chapter{Introduction}
+
+\section{Contexte et problème}
+Le cours de NLP est réparti dans cinq fichiers PDF, soit 119 pages. Retrouver
+une définition ou un exemple oblige l'étudiant à parcourir plusieurs documents.
+Une recherche par mot exact ne suffit pas toujours : « TF-IDF », « TFIDF » et
+« tf idf » désignent la même notion, mais s'écrivent différemment.
+
+\section{Objectif}
+Ce projet réalise un chatbot qui reçoit une question en français, retrouve les
+passages du cours les plus pertinents et indique leur source et leur page.
+L'approche visée est la \emph{génération augmentée par la recherche}
+(RAG, \emph{Retrieval-Augmented Generation}) : la réponse s'appuie sur les
+passages retrouvés, ce qui permet à l'étudiant de la vérifier dans le cours.
+
+\section{Organisation de l'équipe}
+Le travail est organisé en sprints selon la méthode Scrum et suivi dans Jira.
+
+\begin{table}[ht]
+  \centering
+  \caption{Répartition des responsabilités}
+  \begin{tabular}{ll}
+    \toprule
+    Membre & Responsabilité \\
+    \midrule
+    Ayman Tabissi & Scrum Master, génération et interface \\
+    Khalil Ejjahel & Données et indexation \\
+    Mohammed Srhir & Évaluation et tests \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% ==================== ARCHITECTURE ====================
+\chapter{Architecture}
+
+La figure~\ref{fig:pipeline} présente les deux phases du système. L'indexation
+est exécutée une fois, puis à chaque modification des PDF. La recherche est
+exécutée à chaque question.
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}[
+      node distance=0.8cm,
+      bloc/.style={draw, rounded corners, align=center, font=\small,
+                   minimum height=1.1cm, text width=2.5cm},
+      fleche/.style={->, thick}
+    ]
+    \node[bloc] (pdf) {PDF du cours};
+    \node[bloc, right=of pdf] (ext) {Extraction};
+    \node[bloc, right=of ext] (dec) {Découpage};
+    \node[bloc, right=of dec] (ind) {Index TF-IDF};
+    \node[bloc, below=1.6cm of pdf] (que) {Question};
+    \node[bloc, right=of que] (pre) {Prétraitement};
+    \node[bloc, right=of pre] (rec) {Similarité cosinus};
+    \node[bloc, right=of rec] (rep) {Réponse et sources};
+    \draw[fleche] (pdf) -- (ext);
+    \draw[fleche] (ext) -- (dec);
+    \draw[fleche] (dec) -- (ind);
+    \draw[fleche] (que) -- (pre);
+    \draw[fleche] (pre) -- (rec);
+    \draw[fleche] (rec) -- (rep);
+    \draw[fleche] (ind) -- (rec);
+  \end{tikzpicture}
+  \caption{Indexation (en haut) et recherche (en bas)}
+  \label{fig:pipeline}
+\end{figure}
+
+Le projet est écrit en Python. Il utilise \texttt{pypdf} pour l'extraction,
+\texttt{scikit-learn} pour la représentation TF-IDF, \texttt{joblib} pour la
+sauvegarde de l'index et \texttt{Streamlit} pour l'interface.
+
+% ==================== DONNEES ====================
+\chapter{Données et indexation}
+
+\section{Corpus}
+Le tableau~\ref{tab:corpus} montre que quatre des cinq documents contiennent un
+texte exploitable. Les 22 pages de la partie 5 sont constituées d'images :
+\texttt{pypdf} n'en extrait presque aucun caractère.
+
+\begin{table}[ht]
+  \centering
+  \caption{Contenu du corpus}
+  \label{tab:corpus}
+  \begin{tabular}{lrr}
+    \toprule
+    Document & Pages & Pages indexées \\
+    \midrule
+    Partie 1 : introduction au NLP & 38 & 38 \\
+    Partie 2 : BoW et TF-IDF & 13 & 13 \\
+    Partie 3 : contexte des mots & 22 & 22 \\
+    Partie 4 : Word2Vec & 24 & 24 \\
+    Partie 5 : NER & 22 & 0 \\
+    \midrule
+    Total & 119 & 97 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\afaire{OCR de la partie 5, puis mise à jour du tableau}
+
+\section{Extraction et découpage}
+Le texte est extrait page par page. Le pied de page répété et les espaces
+superflus sont supprimés, et les pages de moins de 30 caractères sont écartées.
+
+Chaque page est ensuite découpée en passages de 120 mots au maximum, avec un
+chevauchement de 20 mots pour conserver le contexte. Les passages de moins de
+10 mots sont ignorés. Les diapositives étant courtes, on obtient 97 passages,
+soit un par page, d'une longueur moyenne d'environ 51 mots.
+
+\section{Prétraitement}
+Le même prétraitement est appliqué aux passages et aux questions, afin que leurs
+mots soient comparables :
+\begin{enumerate}
+  \item passage en minuscules et suppression des accents ;
+  \item unification des termes du cours (« TF-IDF » devient \texttt{tfidf}) ;
+  \item découpage en tokens ;
+  \item suppression des mots vides et des mots de question.
+\end{enumerate}
+Les mots de négation « ne » et « pas » sont conservés, car leur suppression peut
+inverser le sens d'une phrase.
+
+\section{Représentation TF-IDF}
+TF-IDF donne un poids élevé aux termes fréquents dans un passage mais rares dans
+le corpus. Avec les réglages utilisés, le poids d'un terme $t$ dans un passage
+$d$, avant normalisation, est :
+\begin{equation}
+  w_{t,d} = \bigl(1 + \ln \mathrm{tf}_{t,d}\bigr)
+            \left(1 + \ln \frac{1 + N}{1 + \mathrm{df}_t}\right)
+\end{equation}
+où $\mathrm{tf}_{t,d} > 0$ est le nombre d'occurrences de $t$ dans $d$, $N$ le
+nombre de passages et $\mathrm{df}_t$ le nombre de passages contenant $t$.
+
+L'index prend en compte les mots seuls et les paires de mots. Le titre de chaque
+diapositive est ajouté trois fois, car il résume son sujet. La matrice obtenue
+contient 97 lignes et 3\,691 colonnes.
+
+% ==================== RECHERCHE ====================
+\chapter{Recherche, réponse et interface}
+
+\section{Recherche des passages}
+La question est transformée en vecteur $q$ avec le vocabulaire appris sur le
+cours, puis comparée à chaque passage $d$ par la similarité cosinus :
+\begin{equation}
+  \cos(q, d) = \frac{q \cdot d}{\lVert q \rVert \, \lVert d \rVert}
+\end{equation}
+Les $k$ meilleurs passages sont conservés si leur score atteint au moins 0,05.
+Sinon, le chatbot indique qu'il n'a rien trouvé dans le cours.
+
+\begin{lstlisting}[caption={Principe de la recherche (extrait de recherche.py)}]
+q = vectoriseur.transform([pretraiter_texte(question)])
+scores = cosine_similarity(q, matrice)[0]
+meilleurs = scores.argsort()[::-1][:k]
+\end{lstlisting}
+
+\section{Construction de la réponse}
+La version actuelle est extractive : elle affiche le texte du meilleur passage,
+sa source, sa page et son score, puis propose les autres passages trouvés.
+
+\afaire{génération par un LLM : modèle choisi, prompt, gestion des erreurs}
+
+\section{Interface}
+L'interface Streamlit conserve l'historique de la conversation. L'utilisateur
+peut choisir le nombre de passages affichés, de 1 à 5, et effacer la conversation.
+
+% Decommenter apres avoir ajoute l'image dans rapport/images/
+% \begin{figure}[ht]
+%   \centering
+%   \includegraphics[width=0.85\textwidth]{images/interface.png}
+%   \caption{Interface du chatbot}
+% \end{figure}
+\afaire{capture d'écran de l'interface}
+
+% ==================== EVALUATION ====================
+\chapter{Évaluation}
+
+\section{Premiers essais}
+Le tableau~\ref{tab:essais} présente quelques essais manuels. Ils illustrent le
+comportement du système, mais ne constituent pas une mesure de sa qualité.
+
+\begin{table}[ht]
+  \centering
+  \caption{Premier résultat renvoyé pour quelques questions}
+  \label{tab:essais}
+  \begin{tabularx}{\textwidth}{XXrl}
+    \toprule
+    Question & Premier passage & Score & Pertinent \\
+    \midrule
+    C'est quoi TF-IDF ? & Partie 3, page 8 & 0,158 & Oui \\
+    Différence entre CBOW et Skip-gram ? & Partie 4, page 6 & 0,271 & Oui \\
+    Qu'est-ce que la tokenisation ? & Partie 1, page 11 & 0,230 & Oui \\
+    C'est quoi le NER ? & Partie 1, page 23 & 0,126 & Non \\
+    Bonjour & Partie 1, page 34 & 0,201 & Non \\
+    Recette de couscous & Aucun & -- & Refus correct \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+L'échec sur le NER s'explique par l'absence de la partie 5 dans l'index. Pour
+« Bonjour », le mot apparaît dans un exemple de code du cours : le système
+rapproche des mots, sans comprendre l'intention de l'utilisateur.
+
+\section{Protocole}
+L'évaluation utilisera un jeu de questions dont la page attendue est connue.
+Deux mesures sont prévues :
+\begin{itemize}
+  \item la \textbf{précision@k} : proportion de passages pertinents parmi les
+        $k$ premiers résultats ;
+  \item le \textbf{MRR} (\emph{Mean Reciprocal Rank}) : moyenne de l'inverse du
+        rang du premier passage pertinent.
+\end{itemize}
+
+\section{Résultats}
+\afaire{tableau des scores et analyse des erreurs}
+
+% ==================== CONCLUSION ====================
+\chapter{Limites et conclusion}
+
+\section{Limites}
+\begin{itemize}
+  \item La partie 5 n'est pas indexée, faute de texte exploitable.
+  \item Certains mots de la partie 4 sont coupés à l'extraction
+        (« s ens » au lieu de « sens »), ce qui gêne la recherche.
+  \item TF-IDF compare des mots et non leur sens : un synonyme absent du cours
+        n'est pas reconnu.
+\end{itemize}
+
+\section{Conclusion}
+\afaire{bilan, à rédiger une fois les résultats obtenus}
+
+\end{document}

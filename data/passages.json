@@ -589,7 +589,7 @@
     "page": 1,
     "morceau": 1,
     "titre": "Cours NLP — Partie 4 : Word2Vec",
-    "texte": "Cours NLP — Partie 4 : Word2Vec Une phrase avec « avocat » → un contexte numérique → une décision. Sens « métier » « Un avocat parle au juge. » → indice : juge Sens « fruit » « Je mange un avocat. » → indice : mange Phrase Mots vois ins TF-IDF Modèle ML Classe Cours 3 : classer le sens avec des nombres | Nouveau cours : apprendre un vecteur pour chaque mot"
+    "texte": "Cours NLP — Partie 4 : Word2Vec Une phrase avec « avocat » → un contexte numérique → une décision. Sens « métier » « Un avocat parle au juge. » → indice : juge Sens « fruit » « Je mange un avocat. » → indice : mange Phrase Mots voisins TF- IDF Modèle ML Classe Cours 3 : classer le sens avec des nombres | Nouveau cours : apprendre un vecteur pour chaque mot"
   },
   {
     "id": 74,
@@ -604,72 +604,72 @@
     "source": "Partie_4_Word2Vec",
     "page": 3,
     "morceau": 1,
-    "titre": "Pourquoi dépas s er le comptage des mots ?",
-    "texte": "Pourquoi dépas s er le comptage des mots ? Deux termes différents peuvent être proches par leur usage. Bag-of-Words / TF -IDF « chat » et « félin » occupent des colonnes différentes. Leur proximité sémantique n’est pas directement encodée. Word2Vec Les contextes d’emploi servent à apprendre des vecteurs. « chat » et « félin » peuvent être proches. Deux mots ≠ deux significations forcément indépendantes"
+    "titre": "Pourquoi dépasser le comptage des mots ?",
+    "texte": "Pourquoi dépasser le comptage des mots ? Deux termes différents peuvent être proches par leur usage. Bag-of-Words / TF-IDF « chat » et « félin » occupent des colonnes différentes. Leur proximité sémantique n’est pas directement encodée. Word2Vec Les contextes d’emploi servent à apprendre des vecteurs. « chat » et « félin » peuvent être proches. Deux mots ≠ deux significations forcément indépendantes"
   },
   {
     "id": 76,
     "source": "Partie_4_Word2Vec",
     "page": 4,
     "morceau": 1,
-    "titre": "Une idée centrale : le s ens vient de l’us age",
-    "texte": "Une idée centrale : le s ens vient de l’us age Des mots observés dans des environnements similaires peuvent avoir des vecteurs proches. Phrase A « Le chat dort dans la maison. » Phrase B « Le chien dort dans la maison. » Contextes similaires Hypothèse distributionnelle : ce que les mots font dans le texte renseigne leur représentation."
+    "titre": "Une idée centrale : le sens vient de l’usage",
+    "texte": "Une idée centrale : le sens vient de l’usage Des mots observés dans des environnements similaires peuvent avoir des vecteurs proches. Phrase A « Le chat dort dans la maison. » Phrase B « Le chien dort dans la maison. » Contextes similaires Hypothèse distributionnelle : ce que les mots font dans le texte renseigne leur représentation."
   },
   {
     "id": 77,
     "source": "Partie_4_Word2Vec",
     "page": 5,
     "morceau": 1,
-    "titre": "L a fenêtre de contexte : qui entoure le mot ?",
-    "texte": "L a fenêtre de contexte : qui entoure le mot ? Phrase : « le chat dort sur le canapé » — rayon = 2. le chat dort sur le canapé Voisins retenus : chat · le · sur · le Mot central : dort"
+    "titre": "La fenêtre de contexte : qui entoure le mot ?",
+    "texte": "La fenêtre de contexte : qui entoure le mot ? Phrase : « le chat dort sur le canapé » —rayon = 2. le chat dort sur le canapé Voisins retenus : chat · le · sur · le Mot central : dort"
   },
   {
     "id": 78,
     "source": "Partie_4_Word2Vec",
     "page": 6,
     "morceau": 1,
-    "titre": "CB OW et S kip-gram : deux façons d’apprendre",
-    "texte": "CB OW et S kip-gram : deux façons d’apprendre Même corpus, même notion de voisinage — mais des prédictions inversées. C BOW VOISINS → MOT CENTRAL « chat », « sur » → « dort » Skip-gram MOT CENTRAL → VOISINS « dort » → « chat », « sur » Les vecteurs sont ajustés grâce aux erreurs de prédiction"
+    "titre": "CBOW et Skip-gram : deux façons d’apprendre",
+    "texte": "CBOW et Skip-gram : deux façons d’apprendre Même corpus, même notion de voisinage — mais des prédictions inversées. CBOW VOISINS → MOT CENTRAL « chat », « sur » → « dort » Skip-gram MOT CENTRAL → VOISINS « dort » → « chat », « sur » Les vecteurs sont ajustés grâce aux erreurs de prédiction"
   },
   {
     "id": 79,
     "source": "Partie_4_Word2Vec",
     "page": 7,
     "morceau": 1,
-    "titre": "CB OW — s chéma détaillé du fonctionnement",
-    "texte": "CB OW — s chéma détaillé du fonctionnement Entrée : mots voisins • Sortie : mot central attendu. le chat sur le Moyenne des vecteurs Couche de prédiction « dort » = cible (schéma conceptuel simplifié)"
+    "titre": "CBOW — schéma détaillé du fonctionnement",
+    "texte": "CBOW — schéma détaillé du fonctionnement Entrée : mots voisins • Sortie : mot central attendu. le chat sur le Moyenne des vecteurs Couche de prédiction « dort » = cible (schéma conceptuel simplifié)"
   },
   {
     "id": 80,
     "source": "Partie_4_Word2Vec",
     "page": 8,
     "morceau": 1,
-    "titre": "CB OW — trois étapes à retenir",
-    "texte": "CB OW — trois étapes à retenir E xemple : « le chat [dort] sur le canapé ». 1 Lire les voisins le · chat · sur · le 2 Combiner leurs vecteurs une représentation du contexte 3 Prédire le centre dort L’entraînement ajuste les vecteurs pour mieux retrouver les centres observés."
+    "titre": "CBOW — trois étapes à retenir",
+    "texte": "CBOW — trois étapes à retenir Exemple : « le chat [dort] sur le canapé ». 1 Lire les voisins le · chat · sur · le 2 Combiner leurs vecteurs une représentation du contexte 3 Prédire le centre dort L’entraînement ajuste les vecteurs pour mieux retrouver les centres observés."
   },
   {
     "id": 81,
     "source": "Partie_4_Word2Vec",
     "page": 9,
     "morceau": 1,
-    "titre": "S kip-gram — s chéma détaillé du fonctionnement",
-    "texte": "S kip-gram — s chéma détaillé du fonctionnement E ntrée : mot central • S orties d’apprentissage : mots voisins. « dort » Vecteur du mot central Scores des mots du vocabulaire le chat sur le Les flèches représentent des cibles de voisinage, pas quatre sorties physiques simultanées."
+    "titre": "Skip-gram — schéma détaillé du fonctionnement",
+    "texte": "Skip-gram — schéma détaillé du fonctionnement Entrée : mot central • Sorties d’apprentissage : mots voisins. « dort » Vecteur du mot central Scores des mots du vocabulaire le chat sur le Les flèches représentent des cibles de voisinage, pas quatre sorties physiques simultanées."
   },
   {
     "id": 82,
     "source": "Partie_4_Word2Vec",
     "page": 10,
     "morceau": 1,
-    "titre": "S kip-gram — les exemples d’entraînement",
-    "texte": "S kip-gram — les exemples d’entraînement Phrase : « le chat dort sur le canapé » · centre = « dort ». Mot central Mot voisin Paire observée dort le (dort, le) dort chat (dort, chat) dort sur (dort, sur) dort le (dort, le) Le modèle apprend à rapprocher des mots associés dans les contextes."
+    "titre": "Skip-gram — les exemples d’entraînement",
+    "texte": "Skip-gram — les exemples d’entraînement Phrase : « le chat dort sur le canapé » · centre = « dort ». Mot central Mot voisin Paire observée dort le (dort, le) dort chat (dort, chat) dort sur (dort, sur) dort le (dort, le) Le modèle apprend à rapprocher des mots associés dans les contextes."
   },
   {
     "id": 83,
     "source": "Partie_4_Word2Vec",
     "page": 11,
     "morceau": 1,
-    "titre": "CB OW vers us S kip-gram",
-    "texte": "CB OW vers us S kip-gram Même objectif final : apprendre de bons vecteurs de mots. Critère C BOW S kip-gram Entrée Mots voisins Mot central Prédiction Mot central Mots voisins Exemple chat, sur → dort dort → chat, sur Interprétation Deviner le mot masqué Deviner ses voisins À retenir Le sens des flèches change ; les deux apprennent à partir du corpus."
+    "titre": "CBOW versus Skip-gram",
+    "texte": "CBOW versus Skip-gram Même objectif final : apprendre de bons vecteurs de mots. Critère CBOW Skip-gram Entrée Mots voisins Mot central Prédiction Mot central Mots voisins Exemple chat, sur → dort dort → chat, sur Interprétation Deviner le mot masqué Deviner ses voisins À retenir Le sens des flèches change ; les deux apprennent à partir du corpus."
   },
   {
     "id": 84,
@@ -677,31 +677,31 @@
     "page": 12,
     "morceau": 1,
     "titre": "À l’intérieur : la table des embeddings",
-    "texte": "À l’intérieur : la table des embeddings S chéma conceptuel : vocabulaire de V mots → vecteurs de dimension d. Mot « chat » Identifiant du mot Lecture d’une ligne Matrice d’embeddings E ∈ ℝ^(V × d) chat Ex. : V = 10 000, d = 100 → 100 nombres pour « chat »"
+    "texte": "À l’intérieur : la table des embeddings Schéma conceptuel : vocabulaire de V mots → vecteurs de dimension d. Mot « chat » Identifiant du mot Lecture d’une ligne Matrice d’embeddings E ∈ ℝ^(V × d) chat Ex. : V = 10 000, d = 100 → 100 nombres pour « chat »"
   },
   {
     "id": 85,
     "source": "Partie_4_Word2Vec",
     "page": 13,
     "morceau": 1,
-    "titre": "Apprendre efficacement : negative s ampling",
-    "texte": "Apprendre efficacement : negative s ampling Exemple Skip-gram : distinguer une vraie paire de paires artificielles. Mot central : « dort » Paire observée (+) dort — chat E xemple artificiel (−) dort — ordinateur E xemple artificiel (−) dort — kilomètre On ajuste les vecteurs pour mieux distinguer paires observées et échantillons négatifs."
+    "titre": "Apprendre efficacement : negative sampling",
+    "texte": "Apprendre efficacement : negative sampling Exemple Skip-gram : distinguer une vraie paire de paires artificielles. Mot central : « dort » Paire observée (+) dort —chat Exemple artificiel ( −) dort —ordinateur Exemple artificiel ( −) dort —kilomètre On ajuste les vecteurs pour mieux distinguer paires observées et échantillons négatifs."
   },
   {
     "id": 86,
     "source": "Partie_4_Word2Vec",
     "page": 14,
     "morceau": 1,
-    "titre": "R és ultat : un es pace vectoriel",
-    "texte": "R és ultat : un es pace vectoriel S chéma illustratif en 2D — les vecteurs réels ont souvent bien plus de dimensions. chat chien félin ordinateur clavier écran Lecture Mots liés à des contextes comparables : positions parfois proches. Positions dessinées à titre pédagogique, non calculées à partir d’un corpus."
+    "titre": "Résultat : un espace vectoriel",
+    "texte": "Résultat : un espace vectoriel Schéma illustratif en 2D — les vecteurs réels ont souvent bien plus de dimensions. chat chien félin ordinateur clavier écran Lecture Mots liés à des contextes comparables : positions parfois proches. Positions dessinées à titre pédagogique, non calculées à partir d’un corpus."
   },
   {
     "id": 87,
     "source": "Partie_4_Word2Vec",
     "page": 15,
     "morceau": 1,
-    "titre": "Mes urer la proximité : s imilarité cos inus",
-    "texte": "Mes urer la proximité : s imilarité cos inus Comparer l’orientation de deux vecteurs plutôt que le nombre de mots. cos( a, b ) = ( a · b ) / ( ||a|| × ||b|| ) Exemple A a = (1 , 0) ; b = (1 , 0) Cosinus = 1 → même direction Exemple B a = (1 , 0) ; c = (0, 1 ) Cosinus = 0 → orthogonaux Les vecteurs sont des exemples mathématiques, pas des mots entraînés."
+    "titre": "Mesurer la proximité : similarité cosinus",
+    "texte": "Mesurer la proximité : similarité cosinus Comparer l’orientation de deux vecteurs plutôt que le nombre de mots. cos( a, b ) = ( a · b ) / ( ||a|| × ||b|| ) Exemple A a = (1 , 0) ; b = (1 , 0) Cosinus = 1 → même direction Exemple B a = (1 , 0) ; c = (0, 1 ) Cosinus = 0 → orthogonaux Les vecteurs sont des exemples mathématiques, pas des mots entraînés."
   },
   {
     "id": 88,
@@ -709,23 +709,23 @@
     "page": 16,
     "morceau": 1,
     "titre": "Ce que Word2Vec peut révéler… et ce qu’il ne garantit pas",
-    "texte": "Ce que Word2Vec peut révéler… et ce qu’il ne garantit pas Une proximité de vecteurs est un indice statistique, pas une définition. Ce qu’on peut explorer • Voisins d’un terme • Groupes de mots liés • Relations lexicales récurrentes Ce qu’il faut vérifier • Le corpus d’entraînement • Les biais et la polysémie • Le contexte d’application La proximité ne prouve ni s ynonymie ni compréhens ion du langage."
+    "texte": "Ce que Word2Vec peut révéler… et ce qu’il ne garantit pas Une proximité de vecteurs est un indice statistique, pas une définition. Ce qu’on peut explorer • Voisins d’un terme • Groupes de mots liés • Relations lexicales récurrentes Ce qu’il faut vérifier • Le corpus d’entraînement • Les biais et la polysémie • Le contexte d’application La proximité ne prouve ni synonymie ni compréhension du langage."
   },
   {
     "id": 89,
     "source": "Partie_4_Word2Vec",
     "page": 17,
     "morceau": 1,
-    "titre": "L imite es s entielle : « avocat » a deux s ens",
-    "texte": "L imite es s entielle : « avocat » a deux s ens Word2Vec classique apprend généralement un seul vecteur par mot du vocabulaire. Métier « Un avocat défend son client. » Fruit « Je mange un avocat mûr. » Un vecteur « avocat » Le contexte sert à l’entraînement, mais l’embedding final standard n’est pas recalculé pour chaque phrase."
+    "titre": "Limite essentielle : « avocat » a deux sens",
+    "texte": "Limite essentielle : « avocat » a deux sens Word2Vec classique apprend généralement un seul vecteur par mot du vocabulaire. Métier « Un avocat défend son client. » Fruit « Je mange un avocat mûr. » Un vecteur « avocat » Le contexte sert à l’entraînement, mais l’embedding final standard n’est pas recalculé pour chaque phrase."
   },
   {
     "id": 90,
     "source": "Partie_4_Word2Vec",
     "page": 18,
     "morceau": 1,
-    "titre": "Cas d’utilis ation de Word2Vec",
-    "texte": "Cas d’utilis ation de Word2Vec Les embeddings peuvent servir de caractéristiques dans d’autres systèmes NLP . Recherche Étendre une requête avec des termes voisins Classification Fournir des caractéristiques à un modèle ML E xploration Observer des groupes de mots d’un corpus Domaines spécialisés Étudier un vocabulaire biomédical ou juridique"
+    "titre": "Cas d’utilisation de Word2Vec",
+    "texte": "Cas d’utilisation de Word2Vec Les embeddings peuvent servir de caractéristiques dans d’autres systèmes NLP. Recherche Étendre une requête avec des termes voisins Classification Fournir des caractéristiques à un modèle ML Exploration Observer des groupes de mots d’un corpus Domaines spécialisés Étudier un vocabulaire biomédical ou juridique"
   },
   {
     "id": 91,
@@ -733,7 +733,7 @@
     "page": 19,
     "morceau": 1,
     "titre": "Quelles données pour entraîner Word2Vec ?",
-    "texte": "Quelles données pour entraîner Word2Vec ? On apprend à partir de phrases tokenisées, même sans étiquettes de classe. Corpus d’entraînement « le chat mange » « le chien mange » « le chat dort » … de nombreuses phrases Préparation 1. Découper en tokens 2. Fixer le vocabulaire 3. Choisir window et vector_size Pas bes oin de labels « pos itif », « métier » ou « fruit » pour l’entraînement Word2Vec."
+    "texte": "Quelles données pour entraîner Word2Vec ? On apprend à partir de phrases tokenisées, même sans étiquettes de classe. Corpus d’entraînement « le chat mange » « le chien mange » « le chat dort » … de nombreuses phrases Préparation 1. Découper en tokens 2. Fixer le vocabulaire 3. Choisir window et vector_size Pas besoin de labels « positif », « métier » ou « fruit » pour l’entraînement Word2Vec."
   },
   {
     "id": 92,
@@ -741,7 +741,7 @@
     "page": 20,
     "morceau": 1,
     "titre": "TP Python — entraîner un petit Word2Vec",
-    "texte": "TP Python — entraîner un petit Word2Vec Une démonstration de syntaxe, pas un corpus suffisamment grand pour une vraie application. from gensim.models import Word2Vec corpus = [ \"le chat dort dans la maison\".split(), \"le chien dort dans la maison\".split(), \"le chat mange dans la cuisine\".split(), \"le chien mange dans la cuisine\".split(), \"un chat joue avec un chien\".split(), ] modele = Word2Vec(corpus, vector_ size=50, window=2, min_count=1, sg=1, epochs=200, workers=1, seed=42) Installer : python -m pip install gensim"
+    "texte": "TP Python — entraîner un petit Word2Vec Une démonstration de syntaxe, pas un corpus suffisamment grand pour une vraie application. from gensim.models import Word2Vec corpus = [ \"le chat dort dans la maison\".split(), \"le chien dort dans la maison\".split(), \"le chat mange dans la cuisine\".split(), \"le chien mange dans la cuisine\".split(), \"un chat joue avec un chien\".split(), ] modele = Word2Vec(corpus, vector_size=50, window=2, min_count=1, sg=1, epochs=200, workers=1, seed=42) Installer : python -m pip install gensim"
   },
   {
     "id": 93,
@@ -749,30 +749,206 @@
     "page": 21,
     "morceau": 1,
     "titre": "TP Python — lire et comparer les vecteurs",
-    "texte": "TP Python — lire et comparer les vecteurs Accès à un mot, taille du vecteur et similarité cosinus. vecteur_chat = modele.wv[\"chat\"] print(\"Taille :\", vecteur_chat.shape) score = modele.wv.similarity(\"chat\", \"chien\") print(\"Similarité :\", score) voisins = modele.wv.most_ similar(\"chat\", topn=3) print(\"Voisins :\", voisins) Attendu pour la taille : (50,) · S imilarités variables s elon le corpus ."
+    "texte": "TP Python — lire et comparer les vecteurs Accès à un mot, taille du vecteur et similarité cosinus. vecteur_chat = modele.wv[\"chat\"] print(\"Taille :\", vecteur_chat.shape) score = modele.wv.similarity(\"chat\", \"chien\") print(\"Similarité :\", score) voisins = modele.wv.most_similar(\"chat\", topn=3) print(\"Voisins :\", voisins) Attendu pour la taille : (50,) · Similarités variables selon le corpus."
   },
   {
     "id": 94,
     "source": "Partie_4_Word2Vec",
     "page": 22,
     "morceau": 1,
-    "titre": "Les paramètres ess entiels de Word2Vec",
-    "texte": "Les paramètres ess entiels de Word2Vec Un paramètre modifie la représentation ou les exemples d’apprentissage. Paramètre Rôle Exemple vector_s ize Dimension des embeddings 50 / 100 / 300 window Portée des mots voisins 2 ou 5 min_count Fréquence minimale du vocabulaire 1 pour le TP sg CBOW (0) ou Skip-gram (1) sg=1 epochs Nombre de passages sur le corpus 200 pour la démo"
+    "titre": "Les paramètres essentiels de Word2Vec",
+    "texte": "Les paramètres essentiels de Word2Vec Un paramètre modifie la représentation ou les exemples d’apprentissage. Paramètre Rôle Exemple vector_size Dimension des embeddings 50 / 100 / 300 window Portée des mots voisins 2 ou 5 min_count Fréquence minimale du vocabulaire 1 pour le TP sg CBOW (0) ou Skip -gram (1) sg=1 epochs Nombre de passages sur le corpus 200 pour la démo"
   },
   {
     "id": 95,
     "source": "Partie_4_Word2Vec",
     "page": 23,
     "morceau": 1,
-    "titre": "TP — trois expériences à réalis er",
-    "texte": "TP — trois expériences à réalis er Modifier un seul paramètre à la fois et comparer les sorties. Expérience A sg=1 → sg=0 Comparer S kip-gram et CBOW. Expérience B window=2 → 4 Observer l’effet du voisinage. Expérience C vector_size=50 → 20 Vérifier la dimension. Comparer la forme des vecteurs, les similarités et les voisins affichés."
+    "titre": "TP — trois expériences à réaliser",
+    "texte": "TP — trois expériences à réaliser Modifier un seul paramètre à la fois et comparer les sorties. Expérience A sg=1 → sg=0 Comparer Skip-gram et CBOW. Expérience B window=2 → 4 Observer l’effet du voisinage. Expérience C vector_size=50 → 20 Vérifier la dimension. Comparer la forme des vecteurs, les similarités et les voisins affichés."
   },
   {
     "id": 96,
     "source": "Partie_4_Word2Vec",
     "page": 24,
     "morceau": 1,
-    "titre": "R éférences et prolongements",
-    "texte": "R éférences et prolongements Des sources pour revoir l’architecture et reproduire le code. Hajiba IFRAH | ESIAI | Cours NLP 26 Mikolov et al. (2013) Efficient Estimation of Word Representations in Vector Space — arxiv.org/abs/1301.3781 Mikolov et al. (2013) Distributed Representations of Words and Phrases — arxiv.org/abs/1310.4546 Gensim — documentation Word2Vec radimrehurek.com/gensim/models/word2vec.html"
+    "titre": "Références et prolongements",
+    "texte": "Références et prolongements Des sources pour revoir l’architecture et reproduire le code. Hajiba IFRAH | ESIAI | Cours NLP 26 Mikolov et al. (2013) Efficient Estimation of Word Representations in Vector Space — arxiv.org/abs/1301.3781 Mikolov et al. (2013) Distributed Representations of Words and Phrases — arxiv.org/abs/1310.4546 Gensim — documentation Word2Vec radimrehurek.com/gensim/models/word2vec.html"
+  },
+  {
+    "id": 97,
+    "source": "Partie_5_NER",
+    "page": 1,
+    "morceau": 1,
+    "titre": "Cours NLP",
+    "texte": "Cours NLP — Partie 4 Reconnaissance des entités nommées Named Entity Recognition (NER) Repérer et catégoriser les informations dans un texte"
+  },
+  {
+    "id": 98,
+    "source": "Partie_5_NER",
+    "page": 2,
+    "morceau": 1,
+    "titre": "Qu'est-ce que le NER?",
+    "texte": "Qu'est-ce que le NER? Reconnaître les noms d'entités présents dans une phrase et leur attribuer une catégorie. 1. DÉTECTER Trouver le nom. début et la fin du 2. CLASSER Personne, etc. organisation, lieu,"
+  },
+  {
+    "id": 99,
+    "source": "Partie_5_NER",
+    "page": 3,
+    "morceau": 1,
+    "titre": "NER : catégories générales",
+    "texte": "NER : catégories générales Un même texte peut contenir plusieurs types d'entités. Catégorie PER — Personne — Lieu LOC DATE — Date MONEY — Montant Exemple Salma Haut Atlas 20 nov. 2026 1 200 DH Catégorie ORG — Organisation GPE — Pays / ville TIME —Heure PERCENT — Pourcentage Exemple ESIAI Maroc 14 h 30 25 % Les catégories varient selon le jeu de données."
+  },
+  {
+    "id": 100,
+    "source": "Partie_5_NER",
+    "page": 4,
+    "morceau": 1,
+    "titre": "NER : catégories spécialisées",
+    "texte": "NER : catégories spécialisées Des types supplémentaires apparaissent en santé, droit ou industrie. Exemple Catégorie iPhone — Produit PRODUCT Article 12 LAW — Loi Diabète DISEASE — Maladie BRCAI GENE —Gène Catégorie EVENT — Événement LANGUAGE — Langue CHEMICAL — Chimie SPECIES — Espèce Exemple Coupe du monde Arabe Aspirine Homo sapiens Choisir des étiquettes compatibles avec le domaine et le dataset."
+  },
+  {
+    "id": 101,
+    "source": "Partie_5_NER",
+    "page": 5,
+    "morceau": 1,
+    "titre": "Une phrase, plusieurs entités",
+    "texte": "Une phrase, plusieurs entités à Oujda . » « Salma rejoint ESIAI PERSONNE Salma ORGANISATION ESIAI LIEU Oujda"
+  },
+  {
+    "id": 102,
+    "source": "Partie_5_NER",
+    "page": 6,
+    "morceau": 1,
+    "titre": "Le pipeline NER",
+    "texte": "Le pipeline NER Une chaîne d'extraction, et non une simple classification de phrase. Texte Tokeniser Modèle Regrouper Résultat NER Salma : PER « Salma vit entités mots / tags par à Oujda » sous-mots token Oujda : LOC complètes Le modèle utilise le contexte des mots pour identifier et étiqueter les entités."
+  },
+  {
+    "id": 103,
+    "source": "Partie_5_NER",
+    "page": 7,
+    "morceau": 1,
+    "titre": "BIO",
+    "texte": "BIO trois étiquettes à connaître B Début d'une entité Suite d'une entité Exemples : B-PER, 1-PER, B-LOC, O Hors d'une entité"
+  },
+  {
+    "id": 104,
+    "source": "Partie_5_NER",
+    "page": 8,
+    "morceau": 1,
+    "titre": "Exemple BIO : mot par mot",
+    "texte": "Exemple BIO : mot par mot Phrase : « Salma étudie à ESIAI à Oujda. » Mot BIO Salma étudie à B-PER O o ESIAI B.ORG à o Oujda B-LOC Chaque mot reçoit une étiquette : l'emplacement de l'entité est conservé."
+  },
+  {
+    "id": 105,
+    "source": "Partie_5_NER",
+    "page": 9,
+    "morceau": 1,
+    "titre": "Et si le nom contient plusieurs mots ?",
+    "texte": "Et si le nom contient plusieurs mots ? Université Mohammed Premier accueille les étudiants. » Mot Université Étiquette B.ORG Mohammed l.ORG Premier l.ORG On doit extraire tout le nom, pas seulement son premier mot."
+  },
+  {
+    "id": 106,
+    "source": "Partie_5_NER",
+    "page": 10,
+    "morceau": 1,
+    "titre": "Cinq approches pour le NER",
+    "texte": "Cinq approches pour le NER Du lexique manuel aux modèles de langage. Exemple Approche Liste de villes Dictionnaires / règles CRF Machine learning Deep learning Transformers LLMs génératifs BiLSTM-CRF CamemBERT, BioBERT Prompt + JSON Idée principale Repérer les noms déjà connus. Utiliser des indices sur les mots. Apprendre des séquences de mots. Exploiter le contexte des mots. Extraire les entités par consigne. à Oujda . » Exemple : « Salma rejoint ESIAI"
+  },
+  {
+    "id": 107,
+    "source": "Partie_5_NER",
+    "page": 11,
+    "morceau": 1,
+    "titre": "Comment évaluer un modèle NER?",
+    "texte": "Comment évaluer un modèle NER? Une prédiction est correcte si le type et les limites de l'entité correspondent à l'annotation de référence. PRÉCISION Peu de fausses entités RAPPEL Peu d'entités oubliées F1 Équilibre des deux"
+  },
+  {
+    "id": 108,
+    "source": "Partie_5_NER",
+    "page": 12,
+    "morceau": 1,
+    "titre": "Lire un jeu de données NER",
+    "texte": "Lire un jeu de données NER Sur Hugging Face, beaucoup de corpus proposent des tokens et leurs labels. \"B-LOC\"] EXEMPLE SIMPLIFIÉ [ \"Salma\", \"vit\" , tokens — ner_tags — \"Oujda \" ] Vérifier les étiquettes, la langue, la licence et les partitions avant de commencer."
+  },
+  {
+    "id": 109,
+    "source": "Partie_5_NER",
+    "page": 13,
+    "morceau": 1,
+    "titre": "Domaine 1 — Presse et actualités",
+    "texte": "Domaine 1 — Presse et actualités JEU DE DONNÉES HUGGING FACE CoNLL-2003 Entités dans des articles d'actualité (anglais). Étiquettes : PER, ORG, LOC, MISC Consulter le jeu de données sur Hugging Face EXEMPLE PÉDAGOGIQUE (INVENTÉ) « Salma visite Paris. » (personne + lieu)"
+  },
+  {
+    "id": 110,
+    "source": "Partie_5_NER",
+    "page": 14,
+    "morceau": 1,
+    "titre": "Domaine 2 — NLP multilingue",
+    "texte": "Domaine 2 — NLP multilingue JEU DE DONNÉES HUGGING FACE WikiANN I PAN-X Reconnaissance d'entités dans plusieurs langues, dont le français et l'arabe. Étiquettes : PER, ORG, LOC Consulter le jeu de données sur Hugging Face EXEMPLE PÉDAGOGIQUE (INVENTÉ) « Yasmine étudie à Rabat . » (exemple français)"
+  },
+  {
+    "id": 111,
+    "source": "Partie_5_NER",
+    "page": 15,
+    "morceau": 1,
+    "titre": "Domaine 3 — Biomédical : maladies",
+    "texte": "Domaine 3 — Biomédical : maladies JEU DE DONNÉES HUGGING FACE NCBI Disease Mentions de maladies dans des résumés PubMed. Étiquettes : Maladie (Disease) Consulter le jeu de données sur Hugging Face EXEMPLE PÉDAGOGIQUE (INVENTÉ) « Le patient présente une pneumonie . » (maladie)"
+  },
+  {
+    "id": 112,
+    "source": "Partie_5_NER",
+    "page": 16,
+    "morceau": 1,
+    "titre": "Domaine 4 — Biomédical : chimie",
+    "texte": "Domaine 4 — Biomédical : chimie JEU DE DONNÉES HUGGING FACE BC5CDR Entités chimiques et maladies dans la littérature biomédicale. Étiquettes : Chemical, Disease Consulter le jeu de données sur Hugging Face EXEMPLE PÉDAGOGIQUE (INVENTÉ) « L' aspirine a été étudiée pour la migraine"
+  },
+  {
+    "id": 113,
+    "source": "Partie_5_NER",
+    "page": 17,
+    "morceau": 1,
+    "titre": "Domaine 5 — Finance",
+    "texte": "Domaine 5 — Finance JEU DE DONNÉES HUGGING FACE FiNER-139 Annotations numériques et financières de rapports d'entreprises. Étiquettes : 139 catégories financières / XBRL Consulter le jeu de données sur Hugging Face EXEMPLE PÉDAGOGIQUE (INVENTÉ) « Chiffre d'affaires : 12 millions d'euros . » (valeur financière)"
+  },
+  {
+    "id": 114,
+    "source": "Partie_5_NER",
+    "page": 18,
+    "morceau": 1,
+    "titre": "Domaine 6 — Juridique",
+    "texte": "Domaine 6 — Juridique JEU DE DONNÉES HUGGING FACE LegalLensNER Mentions relatives aux lois et aux violations dans des textes juridiques. Étiquettes : Law, Violation, Violated By, Violated On Consulter le jeu de données sur Hugging Face EXEMPLE PÉDAGOGIQUE (INVENTÉ) « Cette pratique contrevient à l'article 12 (référence de loi fictive)"
+  },
+  {
+    "id": 115,
+    "source": "Partie_5_NER",
+    "page": 19,
+    "morceau": 1,
+    "titre": "Domaine 7 — Réseaux sociaux",
+    "texte": "Domaine 7 — Réseaux sociaux JEU DE DONNÉES HUGGING FACE WNUT-17 Détection d'entités rares et émergentes dans des textes bruités. Étiquettes : Entités émergentes, produits, groupes, etc. Consulter le jeu de données sur Hugging Face EXEMPLE PÉDAGOGIQUE (INVENTÉ) « J'ai vu MonAppIi sur le réseau ! » (nom fictif)"
+  },
+  {
+    "id": 116,
+    "source": "Partie_5_NER",
+    "page": 20,
+    "morceau": 1,
+    "titre": "Domaine 8 — Protection des données",
+    "texte": "Domaine 8 — Protection des données JEU DE DONNÉES HUGGING FACE Pli Masking 200k Détection d'informations personnelles pour l'anonymisation. Étiquettes : Nom, courriel, téléphone, adresse, etc. Consulter le jeu de données sur Hugging Face EXEMPLE PÉDAGOGIQUE (INVENTÉ) « Ecrire à salma@example.org (courriel fictif)"
+  },
+  {
+    "id": 117,
+    "source": "Partie_5_NER",
+    "page": 21,
+    "morceau": 1,
+    "titre": "Mini-démo",
+    "texte": "Mini-démo — NER avec un CRF Un CRF apprend à attribuer une étiquette BIO à chaque mot. # pip install sklearn-crfsuite import sklearn_crfsuite def caracteristiques (mots, i) : return {I'mot\": mots [i] . lower(), \"precedent\": mots [i -1] .lower() if i > else DEBUTII , \"suivant mots[i+l] . lower() if i+l < len(mots) else \"FIN\"} phrases = [ [\"Salma\", \"visite\", \"Oujda [\"All , visite\", \"Rabat\"]] = [ [\"B-PER\", l'O Il, , [ \"B- PER\" , I'B-LOCII]] tags X = [ [caracteristiques(p, i) for i in range(len(p))] for p in phrases] modele modele. fit (X, tags) = [\"Salma\", \"visite\", Rabat\"] test print(modele.predict([[caracteristiques(test, i) for i in range(len(test))]])) Exemple pédagogique : corpus minuscule, prédictions non fiables."
+  },
+  {
+    "id": 118,
+    "source": "Partie_5_NER",
+    "page": 22,
+    "morceau": 1,
+    "titre": "A retenir",
+    "texte": "A retenir 1. OBJECTIF Repérer et classer des entités dans le texte. 3. ÉVALUATION Le type et les frontières doivent être corrects. 2. ANNOTATION BIO marque les débuts, suites et extérieurs. 4. DONNÉES Choisir un corpus adapté au do- maine. Le NER transforme du texte libre en informations structurées."
   }
 ]

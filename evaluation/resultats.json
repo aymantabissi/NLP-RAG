@@ -1,0 +1,302 @@
+{
+  "scores": {
+    "questions_cours": 30,
+    "hit@1": 0.9,
+    "hit@3": 1.0,
+    "MRR@3": 0.9444444444444444,
+    "questions_hors_sujet": 4,
+    "refus_corrects": 0.5
+  },
+  "details": [
+    {
+      "question": "Qu'est-ce que le NLP ?",
+      "etat": "rang 3",
+      "trouves": [
+        "Partie_3_Contexte_Mots p.1 (0.24)",
+        "Partie_5_NER p.1 (0.24)",
+        "Partie_1_Introduction_NLP p.4 (0.23)"
+      ]
+    },
+    {
+      "question": "À quoi sert le NLP ?",
+      "etat": "rang 1",
+      "trouves": [
+        "Partie_1_Introduction_NLP p.3 (0.49)",
+        "Partie_3_Contexte_Mots p.1 (0.09)",
+        "Partie_5_NER p.1 (0.09)"
+      ]
+    },
+    {
+      "question": "Quelles sont les étapes du pipeline NLP ?",
+      "etat": "rang 1",
+      "trouves": [
+        "Partie_1_Introduction_NLP p.7 (0.40)",
+        "Partie_5_NER p.6 (0.12)",
+        "Partie_4_Word2Vec p.8 (0.08)"
+      ]
+    },
+    {
+      "question": "C'est quoi la tokenisation ?",
+      "etat": "rang 1",
+      "trouves": [
+        "Partie_1_Introduction_NLP p.11 (0.23)",
+        "Partie_1_Introduction_NLP p.35 (0.21)",
+        "Partie_1_Introduction_NLP p.34 (0.20)"
+      ]
+    },
+    {
+      "question": "Faut-il supprimer les stopwords ?",
+      "etat": "rang 1",
+      "trouves": [
+        "Partie_1_Introduction_NLP p.12 (0.46)",
+        "Partie_1_Introduction_NLP p.15 (0.05)",
+        "Partie_1_Introduction_NLP p.35 (0.05)"
+      ]
+    },
+    {
+      "question": "Quelle est la différence entre stemming et lemmatisation ?",
+      "etat": "rang 2",
+      "trouves": [
+        "Partie_2_BoW_TFIDF p.1 (0.29)",
+        "Partie_1_Introduction_NLP p.13 (0.19)",
+        "Partie_2_BoW_TFIDF p.2 (0.11)"
+      ]
+    },
+    {
+      "question": "C'est quoi une matrice de confusion ?",
+      "etat": "rang 1",
+      "trouves": [
+        "Partie_1_Introduction_NLP p.29 (0.47)",
+        "Partie_1_Introduction_NLP p.24 (0.11)"
+      ]
+    },
+    {
+      "question": "Comment calculer la précision, le rappel et le F1 ?",
+      "etat": "rang 1",
+      "trouves": [
+        "Partie_1_Introduction_NLP p.30 (0.43)",
+        "Partie_1_Introduction_NLP p.2 (0.27)",
+        "Partie_1_Introduction_NLP p.26 (0.21)"
+      ]
+    },
+    {
+      "question": "À quoi servent les données de train, validation et test ?",
+      "etat": "rang 1",
+      "trouves": [
+        "Partie_1_Introduction_NLP p.28 (0.45)",
+        "Partie_3_Contexte_Mots p.15 (0.10)",
+        "Partie_1_Introduction_NLP p.31 (0.09)"
+      ]
+    },
+    {
+      "question": "Différence entre embeddings statiques et contextuels",
+      "etat": "rang 1",
+      "trouves": [
+        "Partie_1_Introduction_NLP p.22 (0.40)",
+        "Partie_4_Word2Vec p.12 (0.06)",
+        "Partie_1_Introduction_NLP p.21 (0.06)"
+      ]
+    },
+    {
+      "question": "C'est quoi Bag-of-Words ?",
+      "etat": "rang 1",
+      "trouves": [
+        "Partie_1_Introduction_NLP p.19 (0.20)",
+        "Partie_1_Introduction_NLP p.24 (0.18)",
+        "Partie_2_BoW_TFIDF p.5 (0.17)"
+      ]
+    },
+    {
+      "question": "C'est quoi TF-IDF ?",
+      "etat": "rang 1",
+      "trouves": [
+        "Partie_3_Contexte_Mots p.8 (0.16)",
+        "Partie_1_Introduction_NLP p.20 (0.15)",
+        "Partie_2_BoW_TFIDF p.10 (0.13)"
+      ]
+    },
+    {
+      "question": "Comment calculer TF-IDF étape par étape ?",
+      "etat": "rang 2",
+      "trouves": [
+        "Partie_2_BoW_TFIDF p.12 (0.27)",
+        "Partie_2_BoW_TFIDF p.7 (0.16)",
+        "Partie_2_BoW_TFIDF p.9 (0.16)"
+      ]
+    },
+    {
+      "question": "Comment calculer l'IDF ?",
+      "etat": "rang 1",
+      "trouves": [
+        "Partie_2_BoW_TFIDF p.6 (0.20)",
+        "Partie_2_BoW_TFIDF p.3 (0.12)",
+        "Partie_2_BoW_TFIDF p.10 (0.12)"
+      ]
+    },
+    {
+      "question": "C'est quoi un n-gramme ?",
+      "etat": "rang 1",
+      "trouves": [
+        "Partie_3_Contexte_Mots p.7 (0.43)",
+        "Partie_1_Introduction_NLP p.16 (0.06)"
+      ]
+    },
+    {
+      "question": "C'est quoi le contexte d'un mot ?",
+      "etat": "rang 1",
+      "trouves": [
+        "Partie_3_Contexte_Mots p.5 (0.26)",
+        "Partie_4_Word2Vec p.5 (0.23)",
+        "Partie_5_NER p.8 (0.14)"
+      ]
+    },
+    {
+      "question": "Faut-il choisir une petite ou une grande fenêtre ?",
+      "etat": "rang 1",
+      "trouves": [
+        "Partie_3_Contexte_Mots p.6 (0.54)",
+        "Partie_4_Word2Vec p.5 (0.11)",
+        "Partie_1_Introduction_NLP p.12 (0.08)"
+      ]
+    },
+    {
+      "question": "Pourquoi le mot avocat est ambigu ?",
+      "etat": "rang 1",
+      "trouves": [
+        "Partie_3_Contexte_Mots p.4 (0.26)",
+        "Partie_3_Contexte_Mots p.5 (0.14)",
+        "Partie_4_Word2Vec p.17 (0.11)"
+      ]
+    },
+    {
+      "question": "C'est quoi Word2Vec ?",
+      "etat": "rang 1",
+      "trouves": [
+        "Partie_4_Word2Vec p.2 (0.22)",
+        "Partie_4_Word2Vec p.19 (0.19)",
+        "Partie_4_Word2Vec p.18 (0.18)"
+      ]
+    },
+    {
+      "question": "Quelle est la différence entre CBOW et Skip-gram ?",
+      "etat": "rang 1",
+      "trouves": [
+        "Partie_4_Word2Vec p.6 (0.28)",
+        "Partie_4_Word2Vec p.11 (0.20)",
+        "Partie_4_Word2Vec p.7 (0.09)"
+      ]
+    },
+    {
+      "question": "Comment fonctionne CBOW ?",
+      "etat": "rang 1",
+      "trouves": [
+        "Partie_4_Word2Vec p.7 (0.23)",
+        "Partie_4_Word2Vec p.6 (0.22)",
+        "Partie_4_Word2Vec p.8 (0.21)"
+      ]
+    },
+    {
+      "question": "C'est quoi le negative sampling ?",
+      "etat": "rang 1",
+      "trouves": [
+        "Partie_4_Word2Vec p.13 (0.42)"
+      ]
+    },
+    {
+      "question": "Comment mesurer la similarité entre deux vecteurs ?",
+      "etat": "rang 1",
+      "trouves": [
+        "Partie_4_Word2Vec p.15 (0.28)",
+        "Partie_1_Introduction_NLP p.21 (0.09)",
+        "Partie_4_Word2Vec p.21 (0.09)"
+      ]
+    },
+    {
+      "question": "Quels sont les paramètres de Word2Vec ?",
+      "etat": "rang 1",
+      "trouves": [
+        "Partie_4_Word2Vec p.22 (0.27)",
+        "Partie_4_Word2Vec p.2 (0.13)",
+        "Partie_4_Word2Vec p.19 (0.11)"
+      ]
+    },
+    {
+      "question": "C'est quoi le NER ?",
+      "etat": "rang 1",
+      "trouves": [
+        "Partie_5_NER p.2 (0.25)",
+        "Partie_5_NER p.12 (0.21)",
+        "Partie_5_NER p.11 (0.20)"
+      ]
+    },
+    {
+      "question": "C'est quoi le format BIO ?",
+      "etat": "rang 1",
+      "trouves": [
+        "Partie_5_NER p.7 (0.31)",
+        "Partie_5_NER p.8 (0.25)",
+        "Partie_5_NER p.22 (0.10)"
+      ]
+    },
+    {
+      "question": "Comment évaluer un modèle NER ?",
+      "etat": "rang 1",
+      "trouves": [
+        "Partie_5_NER p.11 (0.57)",
+        "Partie_1_Introduction_NLP p.26 (0.37)",
+        "Partie_5_NER p.6 (0.11)"
+      ]
+    },
+    {
+      "question": "Quelles sont les catégories d'entités ?",
+      "etat": "rang 1",
+      "trouves": [
+        "Partie_5_NER p.3 (0.20)",
+        "Partie_5_NER p.5 (0.15)",
+        "Partie_5_NER p.4 (0.15)"
+      ]
+    },
+    {
+      "question": "Quelles approches existent pour le NER ?",
+      "etat": "rang 1",
+      "trouves": [
+        "Partie_5_NER p.10 (0.27)",
+        "Partie_5_NER p.2 (0.14)",
+        "Partie_5_NER p.12 (0.11)"
+      ]
+    },
+    {
+      "question": "Quel jeu de données utiliser pour les maladies ?",
+      "etat": "rang 1",
+      "trouves": [
+        "Partie_5_NER p.15 (0.29)",
+        "Partie_5_NER p.12 (0.22)",
+        "Partie_5_NER p.16 (0.20)"
+      ]
+    },
+    {
+      "question": "Recette de couscous",
+      "etat": "refus OK",
+      "trouves": []
+    },
+    {
+      "question": "Quelle est la capitale du Maroc ?",
+      "etat": "PAS REFUSÉ",
+      "trouves": [
+        "Partie_5_NER p.3 (0.09)"
+      ]
+    },
+    {
+      "question": "Qui a gagné la Coupe du monde 2022 ?",
+      "etat": "PAS REFUSÉ",
+      "trouves": [
+        "Partie_5_NER p.4 (0.16)"
+      ]
+    },
+    {
+      "question": "Quel temps fait-il demain ?",
+      "etat": "refus OK",
+      "trouves": []
+    }
+  ]
+}
